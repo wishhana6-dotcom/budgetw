@@ -460,6 +460,23 @@ button,input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
 .resetbtn{width:100%;margin-top:12px;border:1px solid var(--line);background:#F7F8FA;color:#5C646E;border-radius:12px;padding:11px 0;font-size:12.5px;font-weight:800}
 .resetbtn:active{background:#EEF1F4}
 .addbtn:active{background:#F7F8FA}
+
+/* ---------- 설정: 접었다 펴는 섹션 (정기 지출·수입 / 할부 관리) ---------- */
+.seccard{background:#fff;border-radius:16px;overflow:hidden;margin:8px 0 0}
+.secrow{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;padding:13px 14px;text-align:left;-webkit-tap-highlight-color:transparent}
+.secrow:active{opacity:.65}
+.secrow>b{font-size:13.5px;font-weight:800;letter-spacing:-.2px;flex:1;min-width:0;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.secrow .sl{font-size:11px;color:var(--sub);font-weight:600;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seccard.open .secrow{border-bottom:1px solid #F5F6F8}
+.seccard.open .tchev{transform:rotate(180deg)}
+.secbody{overflow:hidden;height:0;opacity:0;transition:height .26s cubic-bezier(.22,.61,.36,1),opacity .18s ease}
+.seccard.open .secbody{opacity:1}
+.morebtn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;border:0;border-top:1px solid #F5F6F8;background:#FBFCFD;color:#6F7783;font-size:11.5px;font-weight:800;padding:10px 14px;-webkit-tap-highlight-color:transparent}
+.morebtn:active{background:#F2F5F7}
+.secbody>.morebtn:first-child,.secbody .srow+.morebtn{border-top:0}
+.morebtn+.srow{border-top:1px solid #F5F6F8}
+.morebtn .mchev{width:12px;height:12px;stroke:#9AA1AA;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s ease}
+.morebtn.on .mchev{transform:rotate(180deg)}
 .catprev{display:flex;align-items:center;gap:11px;background:#F7F8FA;border-radius:14px;padding:11px 12px}
 .catprev .ic{width:48px;height:48px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:25px;line-height:1;flex:0 0 auto}
 .catprev .txt{flex:1;min-width:0}
@@ -1238,7 +1255,13 @@ var App = (function () {
   'use strict';
   var LS = 'dy-budget-v1';
   var db = null;
-  var st = { route: 'calendar', ym: '', selDay: '', budgetId: null, statCat: null, input: null, themeOpen: false };
+  var st = {
+    route: 'calendar', ym: '', selDay: '', budgetId: null, statCat: null, input: null,
+    themeOpen: false,        /* 설정 — 색상 테마 펼침 */
+    subsOpen: false,         /* 설정 — 정기 지출·수입 펼침 (기본 닫힘) */
+    instOpen: false,         /* 설정 — 할부 관리 펼침 (기본 닫힘) */
+    settledOpen: false       /* 설정 — 할부 관리의 숨긴 중도완납 건 보기 (기본 꺼짐) */
+  };
 
   var PALETTE = ['#4C8DF0', '#0FB9A5', '#7C6CF5', '#F2545B', '#F5A623', '#E84393', '#39B980', '#7B3FE4',
     '#2FA8C7', '#12B886', '#5C6BC0', '#E67E22', '#D9558B', '#8BC34A', '#B36AE2', '#546E7A',
@@ -1301,12 +1324,11 @@ var App = (function () {
     if (inp && String(inp.value).toUpperCase() !== hex) inp.value = hex.toLowerCase();
   }
 
-  /* 색상 테마 토글 — 접힘/펼침을 높이 애니메이션으로 부드럽게 */
-  function themeAccordion(open, animate) {
-    var card = document.getElementById('themecard');
+  /* 접기 카드 공통 — 접힘/펼침을 높이 애니메이션으로 부드럽게 */
+  function cardAccordion(card, bodySel, rowSel, open, animate) {
     if (!card) return;
-    var body = card.querySelector('.themebody');
-    var row = card.querySelector('.themerow');
+    var body = card.querySelector(bodySel);
+    var row = card.querySelector(rowSel);
     if (!body) return;
     card.classList.toggle('open', open);
     if (row) row.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -1326,6 +1348,14 @@ var App = (function () {
       body.getBoundingClientRect();
       body.style.height = '0px';
     }
+  }
+  /* 색상 테마 토글 */
+  function themeAccordion(open, animate) {
+    cardAccordion(document.getElementById('themecard'), '.themebody', '.themerow', open, animate);
+  }
+  /* 설정 섹션 토글 — key: 'subs' | 'inst' */
+  function secAccordion(key, open, animate) {
+    cardAccordion(document.getElementById('seccard-' + key), '.secbody', '.secrow', open, animate);
   }
 
   function hexShade(hex, f) {
@@ -2156,6 +2186,99 @@ var App = (function () {
       '<div class="themebody" id="themebody"' + (st.themeOpen ? ' style="height:auto"' : '') + '>' + body + '</div></div>';
   }
 
+  /* ---------------- 설정: 접었다 펴는 섹션 카드 ---------------- */
+  /* 색상 테마와 같은 패턴 — 헤더를 누르면 높이 애니메이션으로 열리고, 닫혀 있어도 오른쪽에 요약이 보인다 */
+  function secCardHtml(key, title, badge, body, open) {
+    var cid = 'seccard-' + key, bid = 'secbody-' + key;
+    return '<div class="seccard' + (open ? ' open' : '') + '" id="' + cid + '">' +
+      '<button type="button" class="secrow" onclick="App.toggleSec(\'' + key + '\')" aria-expanded="' +
+      (open ? 'true' : 'false') + '" aria-controls="' + bid + '"><b>' + title + '</b>' +
+      (badge ? '<span class="sl">' + badge + '</span>' : '') +
+      '<svg class="tchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>' +
+      '<div class="secbody" id="' + bid + '"' + (open ? ' style="height:auto"' : '') + '>' + body + '</div></div>';
+  }
+
+  /* 정기 지출·수입 — 헤더에는 켜 둔 개수를 적어 두어 접혀 있어도 몇 건인지 보인다 */
+  function subsSectionHtml() {
+    var subs = db.subscriptions || [];
+    var onN = subs.filter(function (s) { return s.active !== false; }).length;
+    var badge = !subs.length ? '없음' : (onN === subs.length ? subs.length + '건' : '활성 ' + onN + '건');
+    var h = '';
+    subs.forEach(function (s) {
+      var dayTxt = s.day === 'end' ? '매월 말일' : '매월 ' + s.day + '일';
+      var subStart = s.startMonth ? String(s.startMonth).slice(0, 7) : '';
+      var future = subStart && CORE.cmpYm(subStart, CORE.ymOf(today())) > 0;
+      h += '<div class="srow">' +
+        '<button class="switch ' + (s.active === false ? '' : 'on') + '" onclick="App.toggleSub(\'' + s.id + '\')"><i></i></button>' +
+        '<span class="sic">' + esc(s.emoji || catEmoji(s.type, s.catId)) + '</span>' +
+        '<div class="txt"><div class="t1">' + esc(s.name) + ' <span class="' + (s.type === 'income' ? 'inc' : 'ex') + '">' + (s.type === 'income' ? '+' : '-') + fmt(s.amount) + '</span></div>' +
+        '<div class="t2">' + dayTxt + ' · ' + methodLabel({ method: s.method, cardId: s.cardId }) +
+        (future ? ' · ' + subStart + '부터' : '') + (s.endMonth ? ' · ' + s.endMonth + '까지' : '') + '</div></div>' +
+        '<button class="act" onclick="App.openSubForm(\'' + s.id + '\')">수정</button>' +
+        '</div>';
+    });
+    if (!subs.length) h += '<div class="srow"><div class="txt"><div class="t2">등록된 정기 항목이 없어요</div></div></div>';
+    h += '<div class="addrow"><button style="width:100%" onclick="App.openSubForm()">+ 정기 지출/수입 추가</button></div>';
+    return secCardHtml('subs', '정기 지출·수입', badge, h, st.subsOpen);
+  }
+
+  /* 할부 한 건 — 목록·중도완납 목록에서 같이 쓴다 */
+  function instRowHtml(t, f) {
+    var cardNm = t.method === 'credit' ? ((cardById(t.cardId) || {}).name || '카드') : methodName(t.method);
+    var nm = (t.memo || '').trim() || catName(t.type, t.catId) + ' 할부';
+    var pct = f.done ? 100 : Math.round(f.seq / f.months * 100);
+    var seqTxt = f.done ? (f.settled ? '중도완납' : '완납') : f.seq + '/' + f.months + '회차';
+    var range = seqRangeText(f.settleSeqFrom, f.settleSeqTo);
+    var settleMo = f.settleYm ? ymKorean(f.settleYm) : '';
+    var mountTxt = f.even ? '월 ' + fmt(f.monthly) + '원' : '회차별 금액 상이';
+    var remainTxt;
+    if (f.done) remainTxt = f.settled ? settleMo + '에 ' + range + ' 완납' : '모든 회차 반영됨';
+    else if (f.settled) remainTxt = settleMo + '에 ' + range + ' 완납 예정 · 남은 <b>' + won(f.remain) + '</b>';
+    else remainTxt = '남은 금액 <b>' + won(f.remain) + '</b>';
+    return '<button class="irow ' + (f.done ? 'done' : '') + '" onclick="App.openEntry(\'installment\',\'' + t.id + '\')">' +
+      '<span class="iic">' + catEmoji(t.type, t.catId) + '</span>' +
+      '<span class="imain">' +
+      '<span class="itop"><span class="inm">' + esc(nm) + '</span>' +
+      '<span class="iseq">' + seqTxt + '</span>' +
+      '<span class="itot">' + won(f.total) + '</span></span>' +
+      '<span class="isub">' + esc(cardNm) + ' · ' + mountTxt + ' · ' + f.start + '~' + f.end + '</span>' +
+      '<span class="isub">' + remainTxt + '</span>' +
+      '<span class="iprog"><i style="width:' + pct + '%"></i></span>' +
+      '</span></button>';
+  }
+
+  /* 할부 관리 — 중도완납(settleYm)한 건은 기본 목록에서 빼고, 작은 토글로 꺼내 본다 */
+  function instSectionHtml() {
+    var insts = installments();
+    var curYm = CORE.ymOf(today());
+    var liveN = 0, liveMonth = 0, liveRemain = 0, liveEven = true;
+    var shown = [], hidden = [];
+    insts.forEach(function (t) {
+      var f = CORE.installmentInfo(t, curYm);
+      if (f.settled) { hidden.push({ t: t, f: f }); return; }
+      shown.push({ t: t, f: f });
+      if (!f.done) { liveN++; liveMonth += f.monthly; liveRemain += f.remain; if (!f.even) liveEven = false; }
+    });
+    var badge = liveN
+      ? '진행 중 ' + liveN + '건 · ' + (liveEven ? '월 ' + fmt(liveMonth) + '원' : '남은 ' + fmt(liveRemain) + '원')
+      : (shown.length ? '완납 ' + shown.length + '건' : (hidden.length ? '중도완납 ' + hidden.length + '건' : '없음'));
+    var h = '';
+    shown.forEach(function (o) { h += instRowHtml(o.t, o.f); });
+    if (!shown.length) {
+      h += '<div class="srow"><div class="txt"><div class="t2">' +
+        (hidden.length ? '진행 중인 할부가 없어요' : '등록된 할부가 없어요') + '</div></div></div>';
+    }
+    if (hidden.length) {
+      h += '<button type="button" class="morebtn' + (st.settledOpen ? ' on' : '') + '" onclick="App.toggleSettled()"' +
+        ' aria-expanded="' + (st.settledOpen ? 'true' : 'false') + '">' +
+        (st.settledOpen ? '중도완납 ' + hidden.length + '건 접기' : '숨긴 중도완납 ' + hidden.length + '건 보기') +
+        '<svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>';
+      if (st.settledOpen) hidden.forEach(function (o) { h += instRowHtml(o.t, o.f); });
+    }
+    h += '<div class="addrow"><button style="width:100%" onclick="App.openNewInstallment()">+ 할부 추가</button></div>';
+    return secCardHtml('inst', '할부 관리', badge, h, st.instOpen);
+  }
+
   /* ④ 설정 ================================================= */
   function viewSettings() {
     var h = '<div class="vhead"><div class="ttl">설정</div></div><div class="wrap">';
@@ -2185,67 +2308,11 @@ var App = (function () {
       '<button class="act" onclick="App.openCatList(\'income\')">관리</button></div>';
     h += '</div>';
 
-    /* 정기 */
-    h += '<div class="sect-h"><b>정기 지출·수입</b><span class="l">' + (db.subscriptions || []).length + '개</span></div>';
-    h += '<div class="slist">';
-    (db.subscriptions || []).forEach(function (s) {
-      var dayTxt = s.day === 'end' ? '매월 말일' : '매월 ' + s.day + '일';
-      var subStart = s.startMonth ? String(s.startMonth).slice(0, 7) : '';
-      var future = subStart && CORE.cmpYm(subStart, CORE.ymOf(today())) > 0;
-      h += '<div class="srow">' +
-        '<button class="switch ' + (s.active === false ? '' : 'on') + '" onclick="App.toggleSub(\'' + s.id + '\')"><i></i></button>' +
-        '<span class="sic">' + esc(s.emoji || catEmoji(s.type, s.catId)) + '</span>' +
-        '<div class="txt"><div class="t1">' + esc(s.name) + ' <span class="' + (s.type === 'income' ? 'inc' : 'ex') + '">' + (s.type === 'income' ? '+' : '-') + fmt(s.amount) + '</span></div>' +
-        '<div class="t2">' + dayTxt + ' · ' + methodLabel({ method: s.method, cardId: s.cardId }) +
-        (future ? ' · ' + subStart + '부터' : '') + (s.endMonth ? ' · ' + s.endMonth + '까지' : '') + '</div></div>' +
-        '<button class="act" onclick="App.openSubForm(\'' + s.id + '\')">수정</button>' +
-        '</div>';
-    });
-    h += '<div class="addrow"><button style="width:100%" onclick="App.openSubForm()">+ 정기 지출/수입 추가</button></div>';
-    h += '</div>';
+    /* 정기 지출·수입 (접었다 펼치는 토글) */
+    h += subsSectionHtml();
 
-    /* 할부 */
-    var insts = installments();
-    var curYm = CORE.ymOf(today());
-    var liveN = 0, liveMonth = 0, liveRemain = 0, liveEven = true;
-    insts.forEach(function (t) {
-      var f = CORE.installmentInfo(t, curYm);
-      if (!f.done) { liveN++; liveMonth += f.monthly; liveRemain += f.remain; if (!f.even) liveEven = false; }
-    });
-    var liveTxt = liveN
-      ? '진행 중 ' + liveN + '건 · ' + (liveEven ? '월 ' + fmt(liveMonth) + '원' : '남은 금액 ' + fmt(liveRemain) + '원')
-      : '전체 ' + insts.length + '건';
-    h += '<div class="sect-h"><b>할부 관리</b><span class="l">' + liveTxt + '</span></div>';
-    h += '<div class="slist">';
-    if (!insts.length) {
-      h += '<div class="srow"><div class="txt"><div class="t2">등록된 할부가 없어요</div></div></div>';
-    }
-    insts.forEach(function (t) {
-      var f = CORE.installmentInfo(t, curYm);
-      var cardNm = t.method === 'credit' ? ((cardById(t.cardId) || {}).name || '카드') : methodName(t.method);
-      var nm = (t.memo || '').trim() || catName(t.type, t.catId) + ' 할부';
-      var pct = f.done ? 100 : Math.round(f.seq / f.months * 100);
-      var seqTxt = f.done ? (f.settled ? '중도완납' : '완납') : f.seq + '/' + f.months + '회차';
-      var range = seqRangeText(f.settleSeqFrom, f.settleSeqTo);
-      var settleMo = f.settleYm ? ymKorean(f.settleYm) : '';
-      var mountTxt = f.even ? '월 ' + fmt(f.monthly) + '원' : '회차별 금액 상이';
-      var remainTxt;
-      if (f.done) remainTxt = f.settled ? settleMo + '에 ' + range + ' 완납' : '모든 회차 반영됨';
-      else if (f.settled) remainTxt = settleMo + '에 ' + range + ' 완납 예정 · 남은 <b>' + won(f.remain) + '</b>';
-      else remainTxt = '남은 금액 <b>' + won(f.remain) + '</b>';
-      h += '<button class="irow ' + (f.done ? 'done' : '') + '" onclick="App.openEntry(\'installment\',\'' + t.id + '\')">' +
-        '<span class="iic">' + catEmoji(t.type, t.catId) + '</span>' +
-        '<span class="imain">' +
-        '<span class="itop"><span class="inm">' + esc(nm) + '</span>' +
-        '<span class="iseq">' + seqTxt + '</span>' +
-        '<span class="itot">' + won(f.total) + '</span></span>' +
-        '<span class="isub">' + esc(cardNm) + ' · ' + mountTxt + ' · ' + f.start + '~' + f.end + '</span>' +
-        '<span class="isub">' + remainTxt + '</span>' +
-        '<span class="iprog"><i style="width:' + pct + '%"></i></span>' +
-        '</span></button>';
-    });
-    h += '<div class="addrow"><button style="width:100%" onclick="App.openNewInstallment()">+ 할부 추가</button></div>';
-    h += '</div>';
+    /* 할부 관리 (접었다 펼치는 토글 · 중도완납 건은 기본 숨김) */
+    h += instSectionHtml();
 
     /* 이월 */
     h += '<div class="sect-h"><b>전월 잔액 이월</b></div>';
@@ -2809,7 +2876,10 @@ var App = (function () {
   var api = {
     goto: function (route) {
       if (route === 'list') route = 'stats';   /* 옛 링크·북마크 호환 */
-      if (route !== 'settings') st.themeOpen = false;   /* 설정에 들어오면 색상 테마는 접힌 상태로 */
+      /* 설정에 들어오면 접기 카드는 모두 닫힌 상태로 */
+      if (route !== 'settings') {
+        st.themeOpen = false; st.subsOpen = false; st.instOpen = false; st.settledOpen = false;
+      }
       st._scroll = 0;
       st.route = route;
       if (route !== 'budget') st.budgetId = null;
@@ -3393,6 +3463,7 @@ var App = (function () {
     },
     toggleSub: function (id) {
       db.subscriptions.forEach(function (s) { if (s.id === id) s.active = s.active === false; });
+      st._scroll = document.getElementById('scr').scrollTop;   /* 설정 섹션이 열려 있어도 보던 자리 유지 */
       save(); render();
     },
 
@@ -3433,6 +3504,20 @@ var App = (function () {
       var open = typeof force === 'boolean' ? force : !st.themeOpen;
       st.themeOpen = open;
       themeAccordion(open, true);
+    },
+    /* 설정 섹션 접기/펼치기 — key: 'subs'(정기) | 'inst'(할부) */
+    toggleSec: function (key) {
+      if (key !== 'subs' && key !== 'inst') return;
+      var prop = key === 'subs' ? 'subsOpen' : 'instOpen';
+      var open = !st[prop];
+      st[prop] = open;
+      secAccordion(key, open, true);
+    },
+    /* 할부 관리 — 숨겨 둔 중도완납 건 꺼내 보기/다시 숨기기 */
+    toggleSettled: function () {
+      st.settledOpen = !st.settledOpen;
+      st._scroll = document.getElementById('scr').scrollTop;
+      render();
     },
     /* 색상 테마 — 칩은 바로 저장, 컬러 피커는 움직이는 동안 미리보기만 */
     setThemeColor: function (key, hex, saveNow) {
