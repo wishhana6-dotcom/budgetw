@@ -276,6 +276,35 @@ button,input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
 .std .item:last-child{border-bottom:0}
 .std .item .ic{width:28px;height:28px;border-radius:9px;font-size:13.5px}
 .st-note{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10px;color:#A3AAB3;font-weight:700;padding:9px 4px 2px}
+/* 통계 서브탭 — 월별 / 연간 */
+.sttabs{display:flex;gap:3px;background:#ECEEF2;border-radius:12px;padding:3px;margin:10px 0 0}
+.sttabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 0;font-size:12.5px;font-weight:800;color:#7C848E;letter-spacing:-.2px}
+.sttabs button.on{background:#fff;color:var(--accent-ink);box-shadow:0 1px 4px rgba(20,30,40,.1)}
+/* 연간 지출 */
+.ycard{background:#fff;border-radius:20px;padding:15px 16px 13px;margin-top:10px;box-shadow:0 4px 14px rgba(25,35,45,.05)}
+.ycard .lbl{font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:-.2px}
+.ycard .big{font-size:27px;font-weight:800;letter-spacing:-1px;margin:3px 0 11px;line-height:1.15;font-variant-numeric:tabular-nums}
+.ycard .big small{font-size:14px;font-weight:700;margin-left:2px;color:#9AA1AA}
+.ycard .r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.ycard .r3>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ycard .r3 span{font-size:10px;color:var(--sub);font-weight:700}
+.ycard .r3 b{font-size:12.5px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ytgrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;border-top:1px solid var(--line);padding-top:11px}
+.ytgrow .k{font-size:11.5px;font-weight:800;color:#3A4048;letter-spacing:-.2px;flex:1;min-width:0}
+.ysegbox{display:flex;background:#F2F4F6;border-radius:10px;padding:3px;gap:2px;flex:0 0 auto}
+.ysegbox button{border:0;background:transparent;border-radius:8px;padding:7px 9px;font-size:11px;font-weight:800;color:#7C848E;letter-spacing:-.2px;line-height:1;white-space:nowrap}
+.ysegbox button.on{background:var(--accent);color:var(--accent-on);box-shadow:0 1px 4px var(--accent-shadow)}
+.ysegbox button:active{transform:scale(.97)}
+.ythint{font-size:10.5px;font-weight:700;color:#8B929C;margin-top:8px;letter-spacing:-.1px;line-height:1.4}
+.yrow{width:100%;border:0;background:#fff;text-align:left;display:flex;align-items:center;gap:9px;padding:10px 13px;border-bottom:1px solid #F5F6F8;color:inherit}
+.yrow:last-of-type{border-bottom:0}
+.yrow.now{background:#F8FAFD}
+.yrow .mm{flex:0 0 30px;font-size:11.5px;font-weight:800;color:#3A4048;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.yrow.now .mm{color:var(--accent-ink)}
+.yrow .ybar{flex:1;min-width:0;height:7px;border-radius:4px;background:#F1F3F6;overflow:hidden}
+.yrow .ybar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.yrow .amt{flex:0 0 auto;font-size:12.5px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;min-width:66px;text-align:right}
+.yrow .amt.zero{color:#C3C9D1}
 
 /* ---------- 탭바 ---------- */
 #tabs{
@@ -670,6 +699,20 @@ var CORE = (function () {
     return partsArr[diff] || 0;
   }
 
+  /* ---- 원금 기준 (연간 통계 '원금 기준' 토글) ----
+     할부(2개월 이상)를 회차로 나누지 않고, 결제한 달(tx.date 의 달)에 원금 총액을 한 번에 넣는다.
+     일시불·일반 거래는 원래 그 달 금액 그대로다. */
+  function principalAmountInMonth(tx, ym) {
+    if (!tx || !tx.date) return 0;
+    var n = normMonths(tx);
+    if (n > 1) return ymOf(tx.date) === ym ? Math.max(0, Math.round(Number(tx.amount) || 0)) : 0;
+    return txAmountInMonth(tx, ym);
+  }
+  /* basis: 'monthly'(기본) = 회차 월납 · 'principal' = 결제월에 원금 한 번에 */
+  function entryAmountBasis(tx, ym, basis) {
+    return basis === 'principal' ? principalAmountInMonth(tx, ym) : txAmountInMonth(tx, ym);
+  }
+
   /* ---- 할부 한 건의 진행 상황 (할부 관리 목록용) ---- */
   function installmentInfo(tx, ym) {
     var n = normMonths(tx);
@@ -789,14 +832,14 @@ var CORE = (function () {
   }
 
   /* ---- 한 달(1일~말일) 항목 전개 ---- */
-  function entriesForMonth(db, ym) {
+  function entriesForMonth(db, ym, basis) {
     var p = ymParts(ym);
     var y = p.y, m = p.m, dim = daysInMonth(y, m);
     var out = [];
 
     (db.transactions || []).forEach(function (tx) {
       if (!tx || !tx.date) return;
-      var amount = txAmountInMonth(tx, ym);
+      var amount = entryAmountBasis(tx, ym, basis);
       if (!amount) return;
       var n = normMonths(tx);
       var d;
@@ -845,8 +888,8 @@ var CORE = (function () {
 
   function sum(list) { return list.reduce(function (s, e) { return s + e.amount; }, 0); }
 
-  function monthSummary(db, ym) {
-    var all = entriesForMonth(db, ym);
+  function monthSummary(db, ym, basis) {
+    var all = entriesForMonth(db, ym, basis);
     var inc = all.filter(function (e) { return e.type === 'income'; });
     var exp = all.filter(function (e) { return e.type === 'expense'; });
     var byMethod = { account: 0, debit: 0, credit: 0 };
@@ -883,6 +926,33 @@ var CORE = (function () {
         entries: consumeEntries
       },
       excludedBill: exBill, excludedSaving: exSave
+    };
+  }
+
+  /* ---- 연간(1~12월) 소비 지출 ----
+     통계의 '월 총 지출'과 같은 기준(카드대금·저축 제외)으로 12개월을 한 번에 모은다.
+     basis: 'monthly' = 할부를 그 달 회차 금액으로(기본) · 'principal' = 할부 원금을 결제월에 한 번에 */
+  function yearSummary(db, year, basis) {
+    var y = Math.round(Number(year) || 0);
+    var b = basis === 'principal' ? 'principal' : 'monthly';
+    var rows = [], total = 0, max = 0, spentMonths = 0, topMonth = 0;
+    for (var m = 1; m <= 12; m++) {
+      var ym = y + '-' + pad2(m);
+      var s = monthSummary(db, ym, b);
+      var v = Math.round(Number(s.consume && s.consume.expense) || 0);
+      if (v > 0) spentMonths++;
+      total += v;
+      if (v > max) { max = v; topMonth = m; }
+      rows.push({
+        ym: ym, month: m, expense: v, income: s.income,
+        cashOut: s.consume.cashOut, cardOut: s.consume.cardOut,
+        count: (s.consume.entries || []).length
+      });
+    }
+    return {
+      year: y, basis: b, rows: rows, total: total, max: max,
+      topMonth: topMonth, spentMonths: spentMonths,
+      average: Math.round(total / 12)
     };
   }
 
@@ -1233,6 +1303,7 @@ var CORE = (function () {
     subActiveIn: subActiveIn, subDayIn: subDayIn, subReserveNext: subReserveNext,
     hasSalaryWord: hasSalaryWord, hasSalaryInMonth: hasSalaryInMonth, subReserveState: subReserveState,
     entriesForMonth: entriesForMonth, monthSummary: monthSummary, carryInFor: carryInFor,
+    principalAmountInMonth: principalAmountInMonth, entryAmountBasis: entryAmountBasis, yearSummary: yearSummary,
     monthFull: monthFull, sumExpenseInRange: sumExpenseInRange, budgetStats: budgetStats,
     cardBillSummary: cardBillSummary,
     isCardBillCat: isCardBillCat, isSavingCat: isSavingCat, isCardBill: isCardBill, isSaving: isSaving,
@@ -1257,6 +1328,8 @@ var App = (function () {
   var db = null;
   var st = {
     route: 'calendar', ym: '', selDay: '', budgetId: null, statCat: null, input: null,
+    statTab: 'month',        /* 통계 — 'month' 월별 / 'year' 연간(1~12월) */
+    statYear: 0,             /* 통계 연간 탭에서 보고 있는 해 (0이면 보는 달의 해) */
     themeOpen: false,        /* 설정 — 색상 테마 펼침 */
     subsOpen: false,         /* 설정 — 정기 지출·수입 펼침 (기본 닫힘) */
     instOpen: false,         /* 설정 — 할부 관리 펼침 (기본 닫힘) */
@@ -1440,6 +1513,8 @@ var App = (function () {
     d.settings = d.settings || {};
     if (d.settings.carryOver === undefined) d.settings.carryOver = true;
     if (d.settings.subReserve === undefined) d.settings.subReserve = true;
+    /* 연간 통계 할부 계산 방식 — 아는 값만 남기고, 없으면 기본(월납) */
+    if (d.settings.instBasis !== 'principal' && d.settings.instBasis !== 'monthly') delete d.settings.instBasis;
     /* 달별 수동 선택 — true/false 값만 남긴다 */
     if (d.settings.subReserveByMonth && typeof d.settings.subReserveByMonth === 'object') {
       var bym = {};
@@ -1906,7 +1981,76 @@ var App = (function () {
   }
 
   /* ② 통계 ================================================= */
+  /* 서브탭 — 월별(지금 보는 달) / 연간(1~12월 지출만) */
+  function statTabsHtml() {
+    var t = st.statTab === 'year' ? 'year' : 'month';
+    return '<div class="sttabs">' +
+      '<button class="' + (t === 'month' ? 'on' : '') + '" onclick="App.pickStatTab(\'month\')">월별</button>' +
+      '<button class="' + (t === 'year' ? 'on' : '') + '" onclick="App.pickStatTab(\'year\')">연간 1~12월</button>' +
+      '</div>';
+  }
   function viewStats() {
+    return st.statTab === 'year' ? viewStatsYear() : viewStatsMonth();
+  }
+  /* 할부 계산 방식 — 설정(db.settings.instBasis)에 저장해 앱을 다시 열어도 그대로 */
+  function instBasis() {
+    return ((db && db.settings) || {}).instBasis === 'principal' ? 'principal' : 'monthly';
+  }
+  function basisToggleHtml(basis) {
+    var b = basis === 'principal' ? 'principal' : 'monthly';
+    function seg(v, label) {
+      return '<button type="button" class="' + (b === v ? 'on' : '') + '"' +
+        ' aria-pressed="' + (b === v ? 'true' : 'false') + '"' +
+        ' onclick="App.setInstBasis(\'' + v + '\')">' + label + '</button>';
+    }
+    return '<div class="ysegbox">' + seg('monthly', '할부 월납') + seg('principal', '원금 기준') + '</div>';
+  }
+  function viewStatsYear() {
+    var y = Math.round(Number(st.statYear) || Number((st.ym || CORE.ymOf(today())).slice(0, 4)));
+    var basis = instBasis();
+    var ys = CORE.yearSummary(db, y, basis);
+    var thisYm = CORE.ymOf(today());
+    var max = ys.max || 1;
+
+    var h = '<div class="vhead"><div class="mnav">' +
+      '<button onclick="App.stepYear(-1)" aria-label="이전 해">‹</button>' +
+      '<div class="ym">' + y + '년</div>' +
+      '<button onclick="App.stepYear(1)" aria-label="다음 해">›</button></div>' +
+      '<button class="ghost" onclick="App.thisYear()">올해</button></div>';
+    h += '<div class="wrap">';
+    h += statTabsHtml();
+
+    h += '<div class="ycard">' +
+      '<div class="lbl">' + y + '년 연간 지출 · ' + (basis === 'principal' ? '원금 기준' : '할부 월납 기준') + '</div>' +
+      '<div class="big">' + fmt(ys.total) + '<small>원</small></div>' +
+      '<div class="r3">' +
+      '  <div><span>월평균</span><b>' + fmt(ys.average) + '</b></div>' +
+      '  <div><span>가장 큰 달</span><b>' + (ys.topMonth ? ys.topMonth + '월 · ' + fmt(ys.max) : '-') + '</b></div>' +
+      '  <div><span>지출 있는 달</span><b>' + ys.spentMonths + '개월</b></div>' +
+      '</div>' +
+      '<div class="ytgrow"><span class="k">할부 계산</span>' + basisToggleHtml(basis) + '</div>' +
+      '<div class="ythint">' + (basis === 'principal'
+        ? '할부 원금 전액을 결제한 달에 넣었어요'
+        : '할부는 그 달 회차 금액(1개월치)만 넣었어요') + '</div>' +
+      '</div>';
+
+    h += '<div class="sect-h"><b>월별 지출</b><span class="l">1월 ~ 12월 · ' + (basis === 'principal' ? '원금 기준' : '할부 월납 기준') + '</span></div>';
+    h += '<div class="stcard">';
+    ys.rows.forEach(function (r) {
+      var p = max ? Math.round(r.expense / max * 100) : 0;
+      var now = thisYm === r.ym;
+      h += '<button class="yrow' + (now ? ' now' : '') + '" onclick="App.pickStatMonth(\'' + r.ym + '\')">' +
+        '<span class="mm">' + r.month + '월</span>' +
+        '<span class="ybar"><i style="width:' + (r.expense ? Math.max(3, p) : 0) + '%"></i></span>' +
+        '<span class="amt' + (r.expense ? '' : ' zero') + '">' + fmt(r.expense) + '</span></button>';
+    });
+    h += '</div>';
+    h += '<div class="st-note">달을 누르면 그 달 통계로 넘어가요</div>';
+    h += '<div style="height:10px"></div></div>';
+    return h;
+  }
+
+  function viewStatsMonth() {
     var s = CORE.monthFull(db, st.ym);
     var cs = s.consume || { expense: s.expense, cashOut: s.cashOut, cardOut: s.cardOut, entries: s.expenseEntries };
     var total = cs.expense;
@@ -1927,6 +2071,7 @@ var App = (function () {
 
     var h = headMonth();
     h += '<div class="wrap">';
+    h += statTabsHtml();
 
     /* 이 달 총 지출 + 수입/통장/카드 요약 */
     h += '<div class="stsum">' +
@@ -2913,6 +3058,53 @@ var App = (function () {
       st._scroll = document.getElementById('scr').scrollTop;
       render();
       document.getElementById('scr').scrollTop = st._scroll;
+    },
+    /* 통계 서브탭 — 월별 / 연간 */
+    pickStatTab: function (t) {
+      st.statTab = t === 'year' ? 'year' : 'month';
+      if (st.statTab === 'year') st.statYear = Number((st.ym || CORE.ymOf(today())).slice(0, 4));
+      st.statCat = null;
+      st._scroll = 0;
+      render();
+      document.getElementById('scr').scrollTop = 0;
+    },
+    /* 연간 탭 — 해 이동 */
+    stepYear: function (n) {
+      var y = Math.round(Number(st.statYear) || Number((st.ym || CORE.ymOf(today())).slice(0, 4)));
+      st.statYear = y + (Number(n) || 0);
+      st._scroll = 0;
+      render();
+      document.getElementById('scr').scrollTop = 0;
+    },
+    thisYear: function () {
+      st.statYear = Number(CORE.ymOf(today()).slice(0, 4));
+      st._scroll = 0;
+      render();
+      document.getElementById('scr').scrollTop = 0;
+    },
+    /* 연간 탭에서 달을 누르면 그 달 '월별' 통계로 */
+    pickStatMonth: function (ym) {
+      if (!/^\d{4}-\d{2}$/.test(String(ym || ''))) return;
+      st.ym = ym;
+      st.statTab = 'month';
+      st.statCat = null;
+      st._scroll = 0;
+      render();
+      document.getElementById('scr').scrollTop = 0;
+    },
+    /* 할부 계산 방식 — 'monthly'(월납) · 'principal'(결제월 원금) */
+    setInstBasis: function (v) {
+      var next = v === 'principal' ? 'principal' : 'monthly';
+      if (instBasis() === next) return;
+      db.settings = db.settings || {};
+      db.settings.instBasis = next;
+      st._scroll = document.getElementById('scr').scrollTop;
+      save();
+      render();
+      document.getElementById('scr').scrollTop = st._scroll;
+      toast(next === 'principal'
+        ? '할부 원금을 결제한 달에 한 번에 계산할게요'
+        : '할부는 그 달 회차 금액으로 계산할게요');
     },
     pickBudget: function (id) { st.budgetId = id; render(); },
 
