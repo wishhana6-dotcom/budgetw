@@ -595,6 +595,13 @@ button{cursor:pointer}
 .resetbtn{width:100%;margin-top:12px;border:1px solid var(--line);background:#F7F8FA;color:#5C646E;border-radius:12px;padding:11px 0;font-size:12.5px;font-weight:800}
 .resetbtn:active{background:#EEF1F4}
 
+/* ---------- 설정: 최신 버전 새로고침 (버튼 + 아래 작은 안내) ---------- */
+.refreshcard{margin-top:8px}
+.refreshbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;border:0;background:transparent;color:var(--accent-ink);font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.2px;line-height:1.2;padding:13px 14px;-webkit-tap-highlight-color:transparent}
+.refreshbtn:active{background:var(--accent-soft)}
+.refreshbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.refreshhint{padding:0 14px 12px;text-align:center;font-size:10.5px;line-height:1.45;color:var(--sub);font-weight:600;text-wrap:balance;word-break:keep-all}
+
 /* ---------- 설정: 접었다 펴는 섹션 (정기 지출·수입 / 할부 관리) ---------- */
 .seccard{background:#fff;border-radius:var(--r-sm);overflow:hidden;margin:8px 0 0;box-shadow:var(--shadow)}
 .secrow{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;border:0;background:transparent;padding:13px 14px;text-align:left;-webkit-tap-highlight-color:transparent}
@@ -894,6 +901,8 @@ body.skin-twitter .sttabs button{border-radius:0;padding:12px 0;font-size:13px;c
 body.skin-twitter .sttabs button.on{background:transparent;color:#0F1419;box-shadow:inset 0 -3px 0 #1D9BF0}
 body.skin-twitter .sd-add{color:#1D9BF0;border-color:#EFF3F4}
 body.skin-twitter .resetbtn, body.skin-twitter .morebtn{background:#F7F9F9;border:0}
+body.skin-twitter .refreshbtn{padding:14px 16px;font-size:14px}
+body.skin-twitter .refreshhint{padding:0 16px 13px}
 body.skin-twitter .item .ic, body.skin-twitter .strow .ic, body.skin-twitter .irow .iic, body.skin-twitter .srow .sic{background:#F7F9F9}
 body.skin-twitter .bbig .lbl{color:#1D9BF0}
 body.skin-twitter .kbox, body.skin-twitter .tprev, body.skin-twitter .x-cards-sum{background:#F7F9F9;border-radius:10px}
@@ -1236,6 +1245,9 @@ body.skin-minihompy .skincard{padding:11px 10px 10px}
 body.skin-minihompy .themecard, body.skin-minihompy .seccard{margin-top:7px}
 body.skin-minihompy .stsum, body.skin-minihompy .ycard, body.skin-minihompy .bbig, body.skin-minihompy .donutcard, body.skin-minihompy .card, body.skin-minihompy .slist, body.skin-minihompy .stcard{margin-top:6px}
 body.skin-minihompy .sect-h{margin:10px 2px 5px}
+body.skin-minihompy .refreshcard{margin-top:6px}
+body.skin-minihompy .refreshbtn{padding:12px 10px;font-size:12.5px}
+body.skin-minihompy .refreshhint{padding:0 10px 10px}
 body.skin-minihompy .strow .nm, body.skin-minihompy .item .nm{font-weight:700}
 body.skin-minihompy .donutwrap{flex:0 0 104px;width:104px;height:104px}
 body.skin-minihompy .donutwrap svg{width:104px;height:104px}
@@ -3843,6 +3855,13 @@ var App = (function () {
       '<button class="act d" onclick="App.clearAll()">지우기</button></div>' +
       '</div>';
 
+    /* 최신 버전 새로고침 — 저장된 데이터는 건드리지 않고 캐시만 우회해 화면을 다시 불러온다 */
+    h += '<div class="slist refreshcard" id="refreshcard">' +
+      '<button type="button" class="refreshbtn" id="forceRefreshBtn" onclick="App.forceRefresh()">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.4"/><path d="M20 4.5V11h-6.5"/></svg>' +
+      '<span>최신 버전 새로고침</span></button>' +
+      '<div class="refreshhint">입력한 내역·설정은 그대로 유지되고 화면만 최신 버전으로 새로고침돼요.</div></div>';
+
     h += '</div>';
     return h;
   }
@@ -5283,6 +5302,12 @@ var App = (function () {
       toast('기본 색상으로 초기화했어요');
     },
 
+    /* 최신 버전 새로고침 — localStorage(dy-budget-v1)는 전혀 건드리지 않고,
+       주소에 ?v=시각을 붙여 캐시를 우회한 최신 버전 화면을 즉시 불러온다 */
+    forceRefresh: function () {
+      window.location.replace(window.location.pathname + '?v=' + Date.now());
+    },
+
     /* 백업 */
     exportJSON: function () {
       var blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
@@ -5371,9 +5396,16 @@ var App = (function () {
     window.addEventListener('resize', syncHdrPad);
     db = load();
     st.ym = CORE.ymOf(today());
+    /* 앱을 열면(처음 로드·새로고침) 스킨과 상관없이 항상 '홈' 탭부터, 트위터 홈 패널도 첫 '내역'부터.
+       아이폰 홈 화면 앱은 '홈 화면에 추가' 당시 주소에 붙어 있던 #해시(예: #calendar)나 마지막으로
+       보던 탭 해시를 그대로 다시 여는 경우가 있어, 시작할 때 해시로 탭을 정하지 않고 주소에서 지운다.
+       (앱 안에서 탭을 옮길 때의 해시는 아래 hashchange 리스너가 그대로 처리한다) */
+    st.route = 'home';
+    st.xTab = 'feed';
     var hash = (location.hash || '').replace('#', '');
-    if (hash === 'list') { hash = 'stats'; history.replaceState(null, '', '#stats'); }   /* 옛 탭 이름 호환 */
-    if (['home', 'calendar', 'stats', 'budget', 'settings'].indexOf(hash) >= 0) st.route = hash;
+    if (location.hash && hash !== 'input') {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    }
     render();
     /* 스킨 폰트는 비동기로 — 지연돼도·막혀도 시스템 폰트로 바로 보인다 */
     if (skinOf() !== 'bento') setTimeout(loadSkinFonts, 0);
