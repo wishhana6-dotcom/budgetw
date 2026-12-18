@@ -900,6 +900,94 @@ body.skin-twitter .kbox, body.skin-twitter .tprev, body.skin-twitter .x-cards-su
 body.skin-twitter .daily{background:#E8F5FE;border-radius:10px}
 body.skin-twitter .bar{background:#EFF3F4;border-radius:999px}
 
+/* 트위터(X) 작성 창(Compose) — 트위터 스킨의 내역 추가·수정 모달 */
+.modal .sheet.sheet-x-compose{
+  position:relative;margin:0 auto;width:100%;max-width:430px;height:100%;max-height:100%;
+  background:#FFFFFF;border-radius:0;display:flex;flex-direction:column;overflow:hidden;
+  animation:up .24s cubic-bezier(.2,.9,.3,1);
+}
+.sheet-x-compose .xc-top{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;
+  min-height:calc(52px + env(safe-area-inset-top,0px));
+  background-color:#FFFFFF;backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-bottom:1px solid #EFF3F4;
+}
+.sheet-x-compose .xc-cancel{
+  border:0;background:transparent;color:#0F1419;font-size:15px;font-weight:500;letter-spacing:-.01em;
+  padding:8px 8px;border-radius:999px;min-width:56px;text-align:left;-webkit-tap-highlight-color:transparent;
+}
+.sheet-x-compose .xc-cancel:active{background:#F7F9F9}
+.sheet-x-compose .xc-title{
+  flex:1;min-width:0;text-align:center;font-size:15px;font-weight:800;letter-spacing:-.02em;color:#0F1419;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sheet-x-compose .xc-post{
+  border:0;background:#1D9BF0;color:#FFFFFF;height:34px;padding:0 16px;border-radius:999px;
+  font-size:14px;font-weight:800;letter-spacing:-.01em;min-width:76px;white-space:nowrap;flex:0 0 auto;
+  -webkit-tap-highlight-color:transparent;box-shadow:none;
+}
+.sheet-x-compose .xc-post:active{background:#0B6DB7}
+.sheet-x-compose .sh-body{
+  flex:1;overflow-y:auto;padding:0 0 28px;background:#FFFFFF;
+  overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;
+}
+.xc-compose{display:flex;gap:10px;align-items:flex-start;padding:14px 16px 10px}
+.xc-ava{
+  width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,#35A7F2 0%,#1D9BF0 45%,#0B6DB7 100%);
+  color:#FFFFFF;font-size:19px;font-weight:800;line-height:1;
+}
+.xc-main{flex:1;min-width:0}
+.xc-kinds{display:flex;gap:6px;margin-bottom:4px}
+.xc-kind{
+  border:1px solid #CFD9DE;background:#FFFFFF;color:#536471;
+  font-size:12px;font-weight:700;letter-spacing:-.01em;line-height:1.2;
+  padding:5px 12px;border-radius:999px;-webkit-tap-highlight-color:transparent;
+}
+.xc-kind.on{background:#1D9BF0;border-color:#1D9BF0;color:#FFFFFF}
+.xc-kind.on.inc{background:#00BA7C;border-color:#00BA7C}
+.sheet-x-compose .xc-amt{border-bottom:1px solid #EFF3F4;justify-content:flex-start;gap:4px;padding:2px 0 7px}
+.sheet-x-compose .xc-amt input{text-align:left;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:36px;flex:1}
+.sheet-x-compose .xc-amt input::placeholder{color:#CFD9DE}
+.sheet-x-compose .xc-amt span{font-size:15px;font-weight:700;color:#536471}
+.sheet-x-compose .xc-amt .calcbtn{background:#E8F5FE;color:#1D9BF0;width:32px;height:32px;border-radius:50%;align-self:center}
+.sheet-x-compose .xc-amt .calcbtn.on{background:#1D9BF0;color:#FFFFFF;box-shadow:none}
+.xc-memo{
+  display:block;width:100%;border:0;outline:0;resize:none;background:transparent;
+  font-family:inherit;font-size:17px;font-weight:400;line-height:24px;letter-spacing:-.01em;color:#0F1419;
+  padding:10px 0 2px;min-height:58px;
+}
+.xc-memo::placeholder{color:#8B98A5}
+.sheet-x-compose .calcpanel{background:#F7F9F9;border-radius:14px;margin-top:8px}
+.sheet-x-compose .calcgrid button{background:#FFFFFF}
+.sheet-x-compose .calcgrid button.op{background:#E8F5FE;color:#1D9BF0}
+.sheet-x-compose .calcgrid button.fn{background:#EFF3F4;color:#536471}
+.sheet-x-compose .calcgrid button.eq{background:#1D9BF0;color:#FFFFFF;box-shadow:none}
+.xc-opts{border-top:1px solid #EFF3F4}
+.xc-opt{padding:12px 16px 11px;border-bottom:1px solid #EFF3F4}
+.xc-opt:last-child{border-bottom:0}
+.xc-opt-h{display:flex;align-items:center;gap:6px;margin-bottom:7px;font-size:11.5px;font-weight:800;color:#536471;letter-spacing:-.01em;line-height:15px}
+.xc-opt-h svg{width:15px;height:15px;flex:none;stroke:#1D9BF0;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sheet-x-compose .line{background:#F7F9F9;border-radius:10px}
+.sheet-x-compose .line input[type=date], .sheet-x-compose .line input[type=text], .sheet-x-compose .line select{font-size:15px;font-weight:700;color:#0F1419}
+.sheet-x-compose .dateline .dlabel{font-size:13.5px;font-weight:700;color:#0F1419}
+.sheet-x-compose .catsc{gap:6px}
+.sheet-x-compose .catsc .cat{border-radius:999px;padding:7px 11px;font-size:11.5px;border-color:#CFD9DE;color:#0F1419;background:#FFFFFF}
+.sheet-x-compose .catsc .cat.on{background:#E8F5FE;border-color:#1D9BF0;color:#1D9BF0}
+.sheet-x-compose .seg button{border-radius:999px;border-color:#CFD9DE;background:#FFFFFF;color:#536471;padding:8px 0;font-size:12px;font-weight:700}
+.sheet-x-compose .seg button.on{background:#E8F5FE;border-color:#1D9BF0;color:#1D9BF0}
+.sheet-x-compose .cardchips{margin-top:7px}
+.sheet-x-compose .cardchips button{border-color:#CFD9DE;color:#0F1419;background:#FFFFFF}
+.sheet-x-compose .cardchips button.on{background:#E8F5FE;border-color:#1D9BF0;color:#1D9BF0}
+.sheet-x-compose .hint{color:#536471}
+.xc-del{
+  display:block;width:100%;border:1px solid #EFF3F4;background:#FFFFFF;color:#F4212E;
+  border-radius:999px;padding:11px 0;font-size:13.5px;font-weight:800;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+}
+.xc-del:active{background:#FEECEC}
+
 /* 트위터 홈 — 프로필 아래 4개 패널(내역·달력·카드별·예산) + 좌우 스와이프 */
 .x-panels{display:block;background:#FFFFFF}
 .x-panels.sw-next{animation:xInRight .22s ease}
@@ -3920,6 +4008,7 @@ var App = (function () {
 
   function renderInput() {
     st.sheet = 'input';
+    if (skinOf() === 'twitter') { renderInputCompose(); return; }
     var f = st.input;
     var isExp = f.type === 'expense';
     var cats = (db.categories[f.type] || []);
@@ -4011,6 +4100,111 @@ var App = (function () {
       h += '<button class="btn" onclick="App.saveTx()">저장하기</button>';
     }
     h += '</div></div>';
+    showModal(h, false);
+    calcMount();
+    partsSync();
+  }
+
+  /* 트위터(X) 스킨 — 내역 추가·수정 모달을 모바일 X 작성(Compose) 창 스타일로 */
+  function savingCat() {
+    var list = (db.categories && db.categories.expense) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (CORE.isSavingCat(db, list[i].id)) return list[i];
+    }
+    return null;
+  }
+  function renderInputCompose() {
+    var f = st.input;
+    var isInc = f.type === 'income';
+    var isSave = !isInc && CORE.isSavingCat(db, f.catId);
+    var cats = (db.categories[f.type] || []);
+    var edit = !!f.editId;
+    var h = '<div class="sheet sheet-x-compose" data-x-compose="1">';
+    /* 상단 바: 취소 · 제목 · 게시하기(수정 시 수정하기) */
+    h += '<div class="xc-top">' +
+      '<button type="button" class="xc-cancel" onclick="App.closeModal()">취소</button>' +
+      '<div class="xc-title">' + (edit ? '내역 수정' : '내역 추가') + '</div>' +
+      '<button type="button" class="xc-post" id="xc-post" onclick="App.saveTx()">' + (edit ? '수정하기' : '게시하기') + '</button></div>';
+    h += '<div class="sh-body">';
+
+    /* 작성 영역: ₩ 아바타 + 지출/수입/저축 칩 · 금액(계산기) · 메모 */
+    h += '<div class="xc-compose"><div class="xc-ava" aria-hidden="true">₩</div><div class="xc-main">';
+    h += '<div class="xc-kinds" role="group" aria-label="내역 구분">' +
+      '<button type="button" class="xc-kind' + (!isInc && !isSave ? ' on' : '') + '" data-kind="expense" onclick="App.setInputType(\'expense\')">지출</button>' +
+      '<button type="button" class="xc-kind' + (isInc ? ' on inc' : '') + '" data-kind="income" onclick="App.setInputType(\'income\')">수입</button>' +
+      '<button type="button" class="xc-kind' + (isSave ? ' on' : '') + '" data-kind="saving" onclick="App.setInputType(\'saving\')">저축</button></div>';
+    h += '<div class="amountbox xc-amt ' + (isInc ? 'inc' : (f.method === 'credit' ? 'vio' : 'ex')) + '">' +
+      '<input id="f-amount" inputmode="numeric" placeholder="0" value="' + (num(f.amount) ? fmt(num(f.amount)) : '') + '" oninput="App.onAmount(this)"><span>원</span>' + calcBtnHtml('f-amount') + '</div>';
+    h += '<textarea id="f-memo" class="xc-memo" rows="2" placeholder="무엇에 썼나요?">' + esc(f.memo) + '</textarea>';
+    h += '</div></div>';
+
+    /* 하단 옵션: 날짜 · 항목 · 결제수단 · 할부 */
+    h += '<div class="xc-opts">';
+    h += '<div class="xc-opt"><div class="xc-opt-h"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg>날짜</div>' +
+      '<div class="line dateline"><span class="dlabel" id="f-date-label">' + dateLabel(f.date) + '</span>' +
+      '<svg class="calico" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg>' +
+      '<input type="date" class="dateov" id="f-date" value="' + f.date + '" onchange="App.setInputDate(this.value)"></div></div>';
+
+    h += '<div class="xc-opt"><div class="xc-opt-h"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>항목</div><div class="catsc">';
+    cats.forEach(function (c) {
+      h += '<button type="button" class="cat' + (f.catId === c.id ? ' on' : '') + '" onclick="App.setInputCat(\'' + c.id + '\')"><span>' + (c.emoji || '•') + '</span>' + esc(c.name) + '</button>';
+    });
+    h += '<button type="button" class="cat" onclick="App.openCatForm(\'' + f.type + '\')" style="border-style:dashed;color:#8B98A5"><span>+</span>추가</button></div></div>';
+
+    if (!isInc) {
+      h += '<div class="xc-opt"><div class="xc-opt-h"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 9.6h19"/><path d="M6.5 15h4"/></svg>결제수단</div><div class="seg">' +
+        ['account', 'debit', 'credit'].map(function (mm) {
+          return '<button type="button" class="' + (f.method === mm ? 'on' : '') + '" onclick="App.setInputMethod(\'' + mm + '\')">' + methodName(mm) + '</button>';
+        }).join('') + '</div>';
+      if (f.method === 'credit') {
+        h += '<div class="cardchips">';
+        (db.cards || []).forEach(function (c) {
+          h += '<button type="button" class="' + (f.cardId === c.id ? 'on' : '') + '" onclick="App.setInputCard(\'' + c.id + '\')"><i style="background:' + c.color + '"></i>' + esc(c.name) + '</button>';
+        });
+        h += '<button type="button" onclick="App.openCardForm()" style="border-style:dashed">+ 카드</button></div>';
+      }
+      h += '</div>';
+
+      h += '<div class="xc-opt"><div class="xc-opt-h"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8 9.5h8M8 14h5"/></svg>할부</div><div class="line" style="padding:8px 12px">' +
+        '<select id="f-inst" onchange="App.setInputMonths(this.value)">' +
+        '<option value="1"' + (f.months === 1 ? ' selected' : '') + '>일시불</option>';
+      for (var n = 2; n <= 36; n++) {
+        h += '<option value="' + n + '"' + (f.months === n ? ' selected' : '') + '>' + n + '개월 할부</option>';
+      }
+      h += '</select></div>';
+      if (f.months > 1) {
+        var autoParts = CORE.installmentParts({ amount: num(f.amount), installment: { months: f.months } });
+        if (!f.partsOn) {
+          h += '<div class="hint">매월 ' + won(autoParts[1] || autoParts[0]) + '씩 ' + f.months + '개월 · 1회차는 잔여분 포함 ' + won(autoParts[0]) + '<br>' +
+            '결제월(' + f.date.slice(0, 7) + ')부터 ' + f.months + '개월간 매월 지출로 잡혀요</div>';
+        }
+        h += '<div class="line" style="margin-top:8px;padding:9px 12px">' +
+          '<span class="lbl2">월별 금액 직접 조정</span>' +
+          '<button type="button" class="switch ' + (f.partsOn ? 'on' : '') + '" onclick="App.togglePartsEdit()" aria-pressed="' + (f.partsOn ? 'true' : 'false') + '" aria-label="월별 금액 직접 조정"><i></i></button></div>';
+        if (f.partsOn) {
+          var pv = (f.parts && f.parts.length === f.months) ? f.parts : autoParts;
+          var psum = 0;
+          h += '<div class="iplist">';
+          for (var pi = 0; pi < f.months; pi++) {
+            var pvi = Math.max(0, Math.round(Number(pv[pi]) || 0));
+            psum += pvi;
+            h += '<div class="iprow"><span class="ipn">' + (pi + 1) + '회차 <em>' + CORE.ymAdd(f.date.slice(0, 7), pi) + '</em></span>' +
+              '<input id="f-part-' + pi + '" inputmode="numeric" value="' + fmt(pvi) + '" oninput="App.onPartInput(' + pi + ', this)"></div>';
+          }
+          h += '</div>';
+          h += '<div class="ipsum' + (psum === num(f.amount) ? ' ok' : ' bad') + '" id="f-parts-sum">' + partsSumHtml(psum, num(f.amount)) + '</div>';
+          h += '<div class="hint">저장할 때 회차 합계를 총액에 맞춰요 (차액은 마지막 회차에서 조정돼요)</div>';
+        }
+        /* 중도완납 — 이미 등록된 할부를 고칠 때만 */
+        if (edit) h += settleFieldHtml(f);
+      }
+      h += '</div>';
+    }
+
+    if (edit) {
+      h += '<div class="xc-opt"><button type="button" class="xc-del" onclick="App.deleteTx(\'' + f.editId + '\')">이 내역 삭제</button></div>';
+    }
+    h += '</div></div></div>';
     showModal(h, false);
     calcMount();
     partsSync();
@@ -4464,9 +4658,33 @@ var App = (function () {
     },
     setInputType: function (t) {
       syncInput();
+      if (t === 'saving') {
+        /* 저축 = 지출 중 '저축/적금' 항목으로 분류되는 기록 (예산 사용액에서 제외) */
+        st.input.type = 'expense';
+        var sc = savingCat();
+        if (!sc) {
+          sc = { id: nid('e'), name: '저축', emoji: '🏦', isSaving: true };
+          db.categories.expense = db.categories.expense || [];
+          db.categories.expense.push(sc);
+          save();
+        }
+        st.input.catId = sc.id;
+        st.input.method = 'account';
+        renderInput();
+        return;
+      }
       st.input.type = t;
       var list = db.categories[t] || [];
-      if (!catById(t, st.input.catId)) st.input.catId = list.length ? list[0].id : null;
+      if (t === 'expense' && CORE.isSavingCat(db, st.input.catId)) {
+        /* 저축 칩에서 지출 칩으로 — 저축이 아닌 항목으로 바꾼다 */
+        var pick = null;
+        for (var i = 0; i < list.length; i++) {
+          if (!CORE.isSavingCat(db, list[i].id)) { pick = list[i]; break; }
+        }
+        st.input.catId = pick ? pick.id : (list.length ? list[0].id : null);
+      } else if (!catById(t, st.input.catId)) {
+        st.input.catId = list.length ? list[0].id : null;
+      }
       renderInput();
     },
     setInputCat: function (id) { syncInput(); st.input.catId = id; renderInput(); },
