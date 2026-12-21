@@ -1508,6 +1508,27 @@ var CORE = (function () {
     return total;
   }
 
+  /* ---- 정기 지출·수입 요약 (설정 헤더 배지용) ----
+     onN은 스위치를 켜 둔 개수(active !== false)로 기존 배지와 같다.
+     월 총액(expenseTotal)은 그 달(ym)에 실제로 생성되는 항목(entriesForMonth와 같은 subActiveIn 기준 —
+     시작 월 전·종료 월 후는 제외) 중 수입(type === 'income')을 뺀 정기 지출만 합산한다. */
+  function subMonthSummary(subs, ym) {
+    var list = subs || [];
+    var onN = 0, monthOn = 0, expenseN = 0, expenseTotal = 0;
+    list.forEach(function (sub) {
+      if (!sub || sub.active === false) return;
+      onN++;
+      if (!subActiveIn(sub, ym)) return;
+      monthOn++;
+      if ((sub.type || 'expense') === 'income') return;
+      var amt = Math.round(Number(sub.amount) || 0);
+      if (!amt) return;
+      expenseN++;
+      expenseTotal += amt;
+    });
+    return { total: list.length, onN: onN, monthOn: monthOn, expenseN: expenseN, expenseTotal: expenseTotal };
+  }
+
   /* ---- 그 달에 월급(급여)이 들어왔는지 ----
      카테고리 이름이나 메모·제목·항목명에 '월급'·'급여'가 있는 수입만 월급으로 본다.
      캐시백·정산금 같은 소액 수입만 있으면 월급 전으로 본다. */
@@ -2065,7 +2086,7 @@ var CORE = (function () {
     todayStr: todayStr, normMonths: normMonths, installmentParts: installmentParts,
     customParts: customParts, settleYmOf: settleYmOf, settlePlan: settlePlan,
     txAmountInMonth: txAmountInMonth, installmentInfo: installmentInfo,
-    subActiveIn: subActiveIn, subDayIn: subDayIn, subReserveNext: subReserveNext,
+    subActiveIn: subActiveIn, subDayIn: subDayIn, subReserveNext: subReserveNext, subMonthSummary: subMonthSummary,
     hasSalaryWord: hasSalaryWord, hasSalaryInMonth: hasSalaryInMonth, subReserveState: subReserveState,
     entriesForMonth: entriesForMonth, monthSummary: monthSummary, carryInFor: carryInFor,
     principalAmountInMonth: principalAmountInMonth, entryAmountBasis: entryAmountBasis, yearSummary: yearSummary,
@@ -3712,11 +3733,13 @@ var App = (function () {
       '<div class="secbody" id="' + bid + '"' + (open ? ' style="height:auto"' : '') + '>' + body + '</div></div>';
   }
 
-  /* 정기 지출·수입 — 헤더에는 켜 둔 개수를 적어 두어 접혀 있어도 몇 건인지 보인다 */
+  /* 정기 지출·수입 — 헤더에는 켜 둔 개수와 이번 달 정기 지출 월 총액을 함께 적어 두어 접혀 있어도 보인다 */
   function subsSectionHtml() {
     var subs = db.subscriptions || [];
-    var onN = subs.filter(function (s) { return s.active !== false; }).length;
-    var badge = !subs.length ? '없음' : (onN === subs.length ? subs.length + '건' : '활성 ' + onN + '건');
+    var sum = CORE.subMonthSummary(subs, CORE.ymOf(today()));
+    var onN = sum.onN;
+    var cnt = onN === subs.length ? subs.length + '건' : '활성 ' + onN + '건';
+    var badge = !subs.length ? '없음' : (sum.expenseTotal > 0 ? cnt + ' · 월 ' + fmt(sum.expenseTotal) + '원' : cnt);
     var h = '';
     subs.forEach(function (s) {
       var dayTxt = s.day === 'end' ? '매월 말일' : '매월 ' + s.day + '일';
