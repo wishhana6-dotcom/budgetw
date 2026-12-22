@@ -1060,7 +1060,7 @@ body.skin-dime .sect-h .l{font-size:11px;color:#a6a6a6;font-weight:500}
 body.skin-dime .empty{color:#a6a6a6;font-weight:500;font-size:12.5px}
 
 /* ---------- 상단 고정 헤더 (전폭 불투명 순백) ---------- */
-body.skin-dime .vhead{background:#ffffff;color:#010101;padding:calc(env(safe-area-inset-top,0px) + 10px) 20px 10px;min-height:calc(64px + env(safe-area-inset-top,0px))}
+body.skin-dime .vhead{background:#ffffff;color:#010101;padding:calc(env(safe-area-inset-top,0px) + 6px) 20px 4px;min-height:calc(54px + env(safe-area-inset-top,0px))}
 body.skin-dime .vhead .ttl{font-size:21px;font-weight:800;letter-spacing:-.03em;color:#010101}
 body.skin-dime .dm-head{gap:8px}
 body.skin-dime .dm-head3{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:0;justify-items:center}
@@ -1082,15 +1082,17 @@ body.skin-dime .backbtn svg{width:15px;height:15px}
 body.skin-dime .budget-head .bh-left{gap:8px}
 
 /* ---------- 홈: 히어로 (사용 가능 잔액) ---------- */
-body.skin-dime .dm-hero{position:relative;background:transparent;border-radius:0;box-shadow:none;padding:22px 0 0;display:flex;flex-direction:column;align-items:center;color:#010101;text-align:center}
-body.skin-dime .dm-hero .hero-top, body.skin-dime .dm-hero .bhead{justify-content:center;gap:8px;height:30px}
-body.skin-dime .dm-hero .hero-label{font-size:14.5px;font-weight:500;color:#a6a6a6;letter-spacing:-.01em}
-body.skin-dime .dm-hero .hero-amount{margin-top:10px;gap:4px;align-items:baseline;justify-content:center;letter-spacing:-.035em;line-height:1}
-body.skin-dime .dm-hero .hero-amount .num{font-size:52px;font-weight:700;letter-spacing:-.035em;color:#010101}
-body.skin-dime .dm-hero .hero-amount .unit{font-size:26px;font-weight:700;color:#a6a6a6;margin-left:2px}
-body.skin-dime .dm-hero .hero-amount.long .num{font-size:40px}
-body.skin-dime .dm-hero .hero-amount.xlong .num{font-size:30px}
-body.skin-dime .dm-hero .hero-sub{margin-top:13px;font-size:12.5px;font-weight:500;color:#a6a6a6;text-align:center;max-width:100%;letter-spacing:-.005em}
+body.skin-dime .dm-home-wrap>.dm-hero{margin-top:2px}
+body.skin-dime .dm-hero{position:relative;background:transparent;border-radius:0;box-shadow:none;padding:4px 0 0;display:flex;flex-direction:column;align-items:center;color:#010101;text-align:center}
+body.skin-dime .dm-hero .hero-top, body.skin-dime .dm-hero .bhead{justify-content:center;gap:8px;height:28px}
+body.skin-dime .dm-hero .hero-label{font-size:13.5px;font-weight:500;color:#a6a6a6;letter-spacing:-.01em}
+body.skin-dime .dm-hero .sub-toggle{height:28px;padding:0 11px;font-size:12px}
+body.skin-dime .dm-hero .hero-amount{margin-top:4px;gap:4px;align-items:baseline;justify-content:center;letter-spacing:-.035em;line-height:1}
+body.skin-dime .dm-hero .hero-amount .num{font-size:46px;font-weight:700;letter-spacing:-.035em;color:#010101}
+body.skin-dime .dm-hero .hero-amount .unit{font-size:22px;font-weight:700;color:#a6a6a6;margin-left:2px}
+body.skin-dime .dm-hero .hero-amount.long .num{font-size:36px}
+body.skin-dime .dm-hero .hero-amount.xlong .num{font-size:27px}
+body.skin-dime .dm-hero .hero-sub{margin-top:6px;font-size:11.5px;font-weight:500;color:#a6a6a6;text-align:center;max-width:100%;letter-spacing:-.005em}
 body.skin-dime .dm-hero .hero-sub b{color:#6b6b6b;font-weight:600}
 body.skin-dime .dm-hero .hero-sub .minus{color:#c7c7cc;margin:0 4px}
 body.skin-dime .dm-skin-chip{position:absolute;top:2px;right:0;height:28px;padding:0 10px;border:0;background:#f6f6f6;box-shadow:none;color:#6b6b6b;font-size:11.5px;font-weight:600;border-radius:999px;display:inline-flex;align-items:center;gap:4px;letter-spacing:-.01em}
@@ -1105,29 +1107,29 @@ body.skin-dime .sub-toggle.on, body.skin-dime .balance-bar .sub-toggle.on{backgr
 body.skin-dime .sub-toggle.on .hswitch, body.skin-dime .balance-bar .sub-toggle.on .hswitch{background:#3d3d3d;left:0}
 
 /* ---------- 홈: 요약 카드 2개 + 카드 칩 ---------- */
-body.skin-dime .bento.dm-sum{height:auto;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:10px}
+body.skin-dime .bento.dm-sum{height:auto;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px}
 body.skin-dime .dm-sum .cal-tile{display:none}
-body.skin-dime .dm-sumcard{background:#f6f6f6;border-radius:22px;box-shadow:none;padding:15px 14px 14px;min-height:126px;display:flex;flex-direction:column;align-items:stretch;position:relative;overflow:hidden}
+body.skin-dime .dm-sumcard{background:#f6f6f6;border-radius:22px;box-shadow:none;padding:12px 13px 11px;min-height:120px;display:flex;flex-direction:column;align-items:stretch;position:relative;overflow:hidden}
 body.skin-dime .dm-sumcard:active{transform:scale(.992)}
 body.skin-dime .dm-sumcard .sc-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
 body.skin-dime .sc-lbl{font-size:12.5px;font-weight:600;color:#6b6b6b;letter-spacing:-.01em;white-space:nowrap}
 body.skin-dime .sc-date{font-size:10.5px;font-weight:500;color:#a6a6a6;white-space:nowrap;letter-spacing:-.01em}
-body.skin-dime .sc-amt{margin-top:7px;display:block;white-space:nowrap;line-height:1.1}
-body.skin-dime .sc-amt b{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:#010101}
+body.skin-dime .sc-amt{margin-top:5px;display:block;white-space:nowrap;line-height:1.1}
+body.skin-dime .sc-amt b{font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:#010101}
 body.skin-dime .sc-amt i{font-style:normal;font-size:13px;font-weight:600;color:#a6a6a6}
 body.skin-dime .sc-amt em{font-style:normal;font-size:13px;font-weight:600;color:#a6a6a6;margin-left:1px}
 body.skin-dime .sc-amt em.none{font-size:15px;color:#a6a6a6}
 body.skin-dime .sc-amt.long b{font-size:18px}
 body.skin-dime .sc-amt.xlong b{font-size:15.5px}
 body.skin-dime .dm-sumcard.over .sc-amt em{color:#010101;font-weight:700}
-body.skin-dime .dm-sumcard .bar{margin-top:11px;height:5px;border-radius:999px;background:#e7e7ea;overflow:hidden}
+body.skin-dime .dm-sumcard .bar{margin-top:7px;height:5px;border-radius:999px;background:#e7e7ea;overflow:hidden}
 body.skin-dime .dm-sumcard .bar i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .3s}
 body.skin-dime .dm-sumcard.over .bar i{background:#010101}
 body.skin-dime .dm-sumcard .sc-foot{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:4px;font-size:10.5px;font-weight:500;color:#a6a6a6;white-space:nowrap;letter-spacing:-.005em}
 body.skin-dime .dm-sumcard .sc-foot b{font-size:11px;font-weight:700;color:#6b6b6b}
 body.skin-dime .credit-tile .credit-after{margin-top:auto;align-self:stretch;background:transparent;border-radius:0;padding:0;font-size:11.5px;font-weight:600;color:#a6a6a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.005em;line-height:1.4}
 body.skin-dime .credit-tile .credit-after b{font-weight:700;color:#010101;font-size:12.5px;letter-spacing:-.015em}
-body.skin-dime .dm-chips{grid-column:1 / -1;display:flex;flex-direction:row;flex-wrap:wrap;gap:5px;background:transparent;border-radius:0;box-shadow:none;padding:2px 0 0;min-height:0;height:auto}
+body.skin-dime .dm-chips{grid-column:1 / -1;display:flex;flex-direction:row;flex-wrap:wrap;gap:5px;background:transparent;border-radius:0;box-shadow:none;padding:0;min-height:0;height:auto}
 body.skin-dime .dm-chip{flex:1 1 auto;min-width:0;height:34px;border-radius:999px;background:#f6f6f6;display:flex;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:500;color:#6b6b6b;white-space:nowrap;padding:0 8px;letter-spacing:-.015em;border:0;font-family:inherit;line-height:1.2;-webkit-appearance:none;appearance:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 body.skin-dime button.dm-chip:active{background:#ececec}
 body.skin-dime .dm-chip i{width:6px;height:6px;border-radius:50%;flex:none;display:block}
@@ -1231,15 +1233,22 @@ body.skin-dime .selday .item .meta{font-size:12px;font-weight:500;color:#a6a6a6;
 body.skin-dime .selday .item .amt{font-size:15px}
 
 /* ---------- 홈 합본: 홈 안의 월 달력 + 선택일 내역 ---------- */
-body.skin-dime .dm-home-cal{margin:26px 0 0;padding:0;background:transparent;border-radius:0;box-shadow:none}
-body.skin-dime .dm-cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;margin-bottom:6px}
+body.skin-dime .dm-home-cal{margin:14px 0 0;padding:0;background:transparent;border-radius:0;box-shadow:none}
+body.skin-dime .dm-cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;margin-bottom:4px}
 body.skin-dime .dm-cal-title{font-size:15px;font-weight:700;letter-spacing:-.02em;color:#010101}
-body.skin-dime .dm-cal-today{height:30px;padding:0 12px;border:0;border-radius:999px;background:#f6f6f6;color:#6b6b6b;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1;-webkit-tap-highlight-color:transparent}
+body.skin-dime .dm-cal-today{height:28px;padding:0 12px;border:0;border-radius:999px;background:#f6f6f6;color:#6b6b6b;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1;-webkit-tap-highlight-color:transparent}
 body.skin-dime .dm-cal-today:active{background:#ececec}
 body.skin-dime .dm-home-cal .weekdays{padding:0 2px}
-body.skin-dime .dm-home-cal .cal-grid{margin-top:4px}
-body.skin-dime .dm-home-cal .calleg{margin-top:9px;padding:0 2px}
-body.skin-dime .dm-home-wrap .selday{margin-top:16px;padding-bottom:10px}
+body.skin-dime .dm-home-cal .cal-grid{margin-top:4px;grid-auto-rows:66px}
+body.skin-dime .dm-home-cal .calleg{margin-top:6px;padding:0 2px}
+body.skin-dime .dm-home-wrap .selday{margin-top:20px;padding-bottom:10px}
+/* 6주짜리 달(예: 2027-01)은 한 화면에 들어오도록 행·글자를 살짝 조인다 */
+body.skin-dime .dm-home-cal.weeks-6 .cal-grid{grid-auto-rows:56px}
+body.skin-dime .dm-home-cal.weeks-6 .cell{padding:3px 1px 0}
+body.skin-dime .dm-home-cal.weeks-6 .cell .d{width:22px;height:22px;font-size:12px}
+body.skin-dime .dm-home-cal.weeks-6 .amts{margin-top:1px;gap:0}
+body.skin-dime .dm-home-cal.weeks-6 .amt{line-height:1.05}
+body.skin-dime .dm-home-cal.weeks-6 .bars{margin-top:2px}
 
 /* ---------- 통계 ---------- */
 body.skin-dime .sttabs{display:inline-flex;width:auto;margin:12px 0 0 auto;background:#f2f2f2;border-radius:999px;padding:3px;gap:0;float:right}
@@ -3231,6 +3240,12 @@ var App = (function () {
     return '<div class="dm-cal-head"><span class="dm-cal-title">' + monthTitle(st.ym) + '</span>' +
       '<button type="button" class="dm-cal-today" onclick="App.today()" aria-label="오늘로 이동">오늘</button></div>';
   }
+  /* 그 달의 달력 주 수(5주/6주) — 6주 달은 한 화면에 들어오도록 행 높이를 조인다 */
+  function calWeeks(ym) {
+    var p = CORE.ymParts(ym);
+    var first = new Date(p.y, p.m - 1, 1).getDay();
+    return Math.ceil((first + CORE.daysInMonth(p.y, p.m)) / 7);
+  }
 
   /* 홈 화면 — Dime: 헤더 · 사용 가능 잔액 히어로 · 요약 카드(예산·신용카드) + 카드별 칩
      · 월 달력(1일~말일, 범례) · 선택한 날짜 내역(수입·통장·구독·카드) */
@@ -3245,7 +3260,7 @@ var App = (function () {
     html += homeCreditTileHtml(s);
     html += homeCardsTileHtml(s);
     html += '</section>';
-    html += '<section class="cal-card cal dm-home-cal" id="homeCal" aria-label="이번 달 달력">' + homeCalHeadHtml() + calGrid(s) + '</section>';
+    html += '<section class="cal-card cal dm-home-cal' + (calWeeks(st.ym) >= 6 ? ' weeks-6' : '') + '" id="homeCal" aria-label="이번 달 달력">' + homeCalHeadHtml() + calGrid(s) + '</section>';
     html += selDayPanel(s, date);
     html += '</div>';
     return html;
