@@ -825,8 +825,9 @@ body.skin-twitter #xfab:not(.hidden){display:grid}
 .x-cards-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid #EFF3F4}
 .x-cards-h b{font-size:14px;font-weight:800;color:#0F1419}
 .x-cards-h span{font-size:11.5px;font-weight:600;color:#536471;white-space:nowrap}
-.x-cardrow{padding:11px 0;border-bottom:1px solid #EFF3F4}
+.x-cardrow{display:block;width:100%;background:#FFFFFF;text-align:left;font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:11px 0;border:0;border-bottom:1px solid #EFF3F4}
 .x-cardrow:last-child{border-bottom:0}
+.x-cardrow:active{opacity:.62}
 .x-cardtop{display:flex;align-items:center;gap:7px;line-height:18px}
 .x-carddot{width:9px;height:9px;border-radius:50%;flex:none}
 .x-cardname{font-size:13.5px;font-weight:700;color:#0F1419;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -997,6 +998,34 @@ body.skin-twitter .bar{background:#EFF3F4;border-radius:999px}
 }
 .xc-del:active{background:#FEECEC}
 
+/* 카드별 지출내역 바텀 시트 — 홈 카드 칩/행을 누르면 그 달의 그 카드 사용 내역 */
+.cd-sheet .cd-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 12px;border-bottom:1px solid #EFF3F4}
+.cd-titles{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.cd-dot{width:9px;height:9px;border-radius:50%;display:block;flex:none}
+.cd-name{font-size:16px;font-weight:800;letter-spacing:-.02em;color:#0F1419;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cd-month{font-size:12px;font-weight:500;color:#536471;white-space:nowrap;flex:none;margin-left:2px}
+.cd-close{width:30px;height:30px;border-radius:50%;border:0;background:#EFF3F4;color:#536471;font-size:13px;line-height:1;display:grid;place-items:center;flex:none;padding:0;-webkit-tap-highlight-color:transparent}
+.cd-close:active{background:#E1E8ED}
+.cd-sheet .cd-body{padding:0 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.cd-sum{margin:12px 16px 2px;background:#F7F9F9;border-radius:12px;padding:12px 14px 11px}
+.cd-sum-l{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;color:#536471}
+.cd-cnt{font-weight:700;color:#0F1419}
+.cd-total{margin-top:3px;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:#0F1419;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd-total i{font-style:normal;font-size:14px;font-weight:700;letter-spacing:-.01em;color:#536471;margin-left:2px}
+.cd-note{margin-top:5px;font-size:11px;font-weight:500;color:#8B98A5;line-height:1.4}
+.cd-day{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:13px 16px 5px;font-size:11.5px;font-weight:700;color:#536471;letter-spacing:-.01em}
+.cd-day b{font-weight:700;color:#0F1419;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#FFFFFF;padding:9px 16px;text-align:left;color:inherit;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border-bottom:1px solid #EFF3F4}
+.cd-item:last-child{border-bottom:0}
+.cd-item:active{background:#F7F9F9}
+.cd-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;line-height:1;flex:none;background:#EFF3F4}
+.cd-mid{flex:1;min-width:0;display:flex;flex-direction:column}
+.cd-nm{font-size:14px;font-weight:700;letter-spacing:-.01em;color:#0F1419;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-meta{margin-top:2px;font-size:11.5px;font-weight:500;color:#536471;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-amt{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#0F1419;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+.cd-amt i{font-style:normal;font-size:11.5px;font-weight:600;color:#536471;margin-left:1px}
+.cd-empty{padding:40px 16px 34px;text-align:center;font-size:13px;font-weight:600;color:#536471}
+
 /* 트위터 홈 — 프로필 아래 4개 패널(내역·달력·카드별·예산) + 좌우 스와이프 */
 .x-panels{display:block;background:#FFFFFF}
 .x-panels.sw-next{animation:xInRight .22s ease}
@@ -1099,7 +1128,8 @@ body.skin-dime .dm-sumcard .sc-foot b{font-size:11px;font-weight:700;color:#6b6b
 body.skin-dime .credit-tile .credit-after{margin-top:auto;align-self:stretch;background:transparent;border-radius:0;padding:0;font-size:11.5px;font-weight:600;color:#a6a6a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.005em;line-height:1.4}
 body.skin-dime .credit-tile .credit-after b{font-weight:700;color:#010101;font-size:12.5px;letter-spacing:-.015em}
 body.skin-dime .dm-chips{grid-column:1 / -1;display:flex;flex-direction:row;flex-wrap:wrap;gap:5px;background:transparent;border-radius:0;box-shadow:none;padding:2px 0 0;min-height:0;height:auto}
-body.skin-dime .dm-chip{flex:1 1 auto;min-width:0;height:34px;border-radius:999px;background:#f6f6f6;display:flex;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:500;color:#6b6b6b;white-space:nowrap;padding:0 8px;letter-spacing:-.015em}
+body.skin-dime .dm-chip{flex:1 1 auto;min-width:0;height:34px;border-radius:999px;background:#f6f6f6;display:flex;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:500;color:#6b6b6b;white-space:nowrap;padding:0 8px;letter-spacing:-.015em;border:0;font-family:inherit;line-height:1.2;-webkit-appearance:none;appearance:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.skin-dime button.dm-chip:active{background:#ececec}
 body.skin-dime .dm-chip i{width:6px;height:6px;border-radius:50%;flex:none;display:block}
 body.skin-dime .dm-chip .cc-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
 body.skin-dime .dm-chip b{font-weight:700;color:#010101;flex:none}
@@ -1138,7 +1168,8 @@ body.skin-dime #tabs button[data-tab] span{display:none}
 body.skin-dime #tabs button[data-tab='home']{order:1}
 body.skin-dime #tabs button[data-tab='stats']{order:2}
 body.skin-dime #tabs #fabwrap{order:3}
-body.skin-dime #tabs button[data-tab='calendar']{order:4}
+body.skin-dime #tabs button[data-tab='budget']{order:4}
+body.skin-dime #xbar button[data-tab='budget']{order:4}
 body.skin-dime #tabs button[data-tab='settings']{order:5}
 body.skin-dime #tabs button[data-tab].on{flex-direction:column;background:transparent;color:var(--accent);font-size:0;height:52px;border-radius:0;gap:0}
 body.skin-dime #tabs button[data-tab].on svg{width:24px;height:24px;stroke-width:2.25}
@@ -1198,6 +1229,17 @@ body.skin-dime .selday .item .ic{width:40px;height:40px;border-radius:13px;font-
 body.skin-dime .selday .item .nm{font-size:15px;font-weight:600;letter-spacing:-.015em}
 body.skin-dime .selday .item .meta{font-size:12px;font-weight:500;color:#a6a6a6;margin-top:2px}
 body.skin-dime .selday .item .amt{font-size:15px}
+
+/* ---------- 홈 합본: 홈 안의 월 달력 + 선택일 내역 ---------- */
+body.skin-dime .dm-home-cal{margin:26px 0 0;padding:0;background:transparent;border-radius:0;box-shadow:none}
+body.skin-dime .dm-cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;margin-bottom:6px}
+body.skin-dime .dm-cal-title{font-size:15px;font-weight:700;letter-spacing:-.02em;color:#010101}
+body.skin-dime .dm-cal-today{height:30px;padding:0 12px;border:0;border-radius:999px;background:#f6f6f6;color:#6b6b6b;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1;-webkit-tap-highlight-color:transparent}
+body.skin-dime .dm-cal-today:active{background:#ececec}
+body.skin-dime .dm-home-cal .weekdays{padding:0 2px}
+body.skin-dime .dm-home-cal .cal-grid{margin-top:4px}
+body.skin-dime .dm-home-cal .calleg{margin-top:9px;padding:0 2px}
+body.skin-dime .dm-home-wrap .selday{margin-top:16px;padding-bottom:10px}
 
 /* ---------- 통계 ---------- */
 body.skin-dime .sttabs{display:inline-flex;width:auto;margin:12px 0 0 auto;background:#f2f2f2;border-radius:999px;padding:3px;gap:0;float:right}
@@ -1417,6 +1459,31 @@ body.skin-dime .ipsum{color:#6b6b6b;font-weight:600}
 body.skin-dime .setbox{background:#fbf1d9;border:0;border-radius:16px}
 body.skin-dime .setbox .st{color:#6b5a2e}
 body.skin-dime .btn{border-radius:16px;padding:15px 0;font-size:15px;font-weight:700;background:var(--accent);color:#ffffff;letter-spacing:-.01em}
+/* 카드별 지출내역 시트 (Dime) — 순백 · #fbfbfb 요약 면 · 보더/그림자 없음 */
+body.skin-dime .cd-sheet{border-radius:28px 28px 0 0;background:#ffffff}
+body.skin-dime .cd-sheet .cd-head{padding:18px 20px 10px;border-bottom:0}
+body.skin-dime .cd-titles{gap:7px}
+body.skin-dime .cd-dot{width:8px;height:8px}
+body.skin-dime .cd-name{font-size:18px;font-weight:700;letter-spacing:-.02em;color:#010101}
+body.skin-dime .cd-month{font-size:12.5px;font-weight:500;color:#a6a6a6;margin-left:1px}
+body.skin-dime .cd-close{width:32px;height:32px;background:#f6f6f6;color:#6b6b6b;font-size:14px}
+body.skin-dime .cd-close:active{background:#ececec}
+body.skin-dime .cd-sum{margin:4px 20px 2px;background:#fbfbfb;border-radius:22px;padding:15px 16px 14px}
+body.skin-dime .cd-sum-l{font-size:12.5px;font-weight:600;color:#6b6b6b;letter-spacing:-.01em}
+body.skin-dime .cd-cnt{font-size:12px;font-weight:600;color:#a6a6a6}
+body.skin-dime .cd-total{margin-top:4px;font-size:30px;font-weight:700;letter-spacing:-.035em;color:#010101}
+body.skin-dime .cd-total i{font-size:16px;font-weight:600;color:#a6a6a6}
+body.skin-dime .cd-note{color:#a6a6a6;font-size:11px;margin-top:5px}
+body.skin-dime .cd-day{padding:16px 22px 4px;font-size:11.5px;font-weight:600;color:#a6a6a6;letter-spacing:-.005em}
+body.skin-dime .cd-day b{font-weight:600;color:#a6a6a6}
+body.skin-dime .cd-item{padding:8px 22px;gap:12px;background:transparent;border-bottom:0}
+body.skin-dime .cd-item:active{background:#fafafa}
+body.skin-dime .cd-ic{width:42px;height:42px;border-radius:14px;font-size:20px}
+body.skin-dime .cd-nm{font-size:15px;font-weight:600;letter-spacing:-.015em;color:#010101}
+body.skin-dime .cd-meta{margin-top:3px;font-size:12px;font-weight:500;color:#a6a6a6;letter-spacing:-.005em}
+body.skin-dime .cd-amt{font-size:15px;font-weight:700;letter-spacing:-.01em;color:#010101}
+body.skin-dime .cd-amt i{font-size:12px;font-weight:600;color:#a6a6a6}
+body.skin-dime .cd-empty{color:#a6a6a6;font-weight:500;padding:38px 20px 32px}
 body.skin-dime .btn:active{background:var(--accent-d)}
 body.skin-dime .btn.sec{background:#f6f6f6;color:#6b6b6b}
 body.skin-dime .btn.danger{background:#fdeaea;color:#c24349}
@@ -1451,9 +1518,9 @@ body.skin-dime .tcustom input[type=color]::-webkit-color-swatch{border-radius:6p
       <svg viewBox="0 0 24 24"><path d="M3.8 10.8 12 4l8.2 6.8"/><path d="M5.6 9.6V19a1.4 1.4 0 0 0 1.4 1.4h10a1.4 1.4 0 0 0 1.4-1.4V9.6"/><path d="M9.8 20.4v-5.6h4.4v5.6"/></svg>
       <span>홈</span>
     </button>
-    <button data-tab="calendar" onclick="App.goto('calendar')" aria-label="달력">
-      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.4"/><path d="M3.5 9.6h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>
-      <span>달력</span>
+    <button data-tab="budget" onclick="App.goto('budget')" aria-label="예산">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="3.4"/><path d="M3.5 10.2h17"/><path d="M15.6 14.7h1.6"/></svg>
+      <span>예산</span>
     </button>
     <div id="fabwrap"><button id="fab" onclick="App.addForSelected()" aria-label="내역 추가">+</button></div>
     <button data-tab="stats" onclick="App.goto('stats')" aria-label="통계">
@@ -1471,13 +1538,13 @@ body.skin-dime .tcustom input[type=color]::-webkit-color-swatch{border-radius:6p
       <svg viewBox="0 0 24 24"><path d="M3.8 10.8 12 4l8.2 6.8"/><path d="M5.6 9.6V19a1.4 1.4 0 0 0 1.4 1.4h10a1.4 1.4 0 0 0 1.4-1.4V9.6"/><path d="M9.8 20.4v-5.6h4.4v5.6"/></svg>
       <span>홈</span>
     </button>
-    <button data-tab="calendar" onclick="App.goto('calendar')" aria-label="달력">
-      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.4"/><path d="M3.5 9.6h17"/><path d="M8 3v3.6M16 3v3.6"/></svg>
-      <span>달력</span>
-    </button>
     <button data-tab="stats" onclick="App.goto('stats')" aria-label="통계">
       <svg viewBox="0 0 24 24"><path d="M5 19.5V11"/><path d="M12 19.5V4.8"/><path d="M19 19.5v-6.2"/></svg>
       <span>통계</span>
+    </button>
+    <button data-tab="budget" onclick="App.goto('budget')" aria-label="예산">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="3.4"/><path d="M3.5 10.2h17"/><path d="M15.6 14.7h1.6"/></svg>
+      <span>예산</span>
     </button>
     <button data-tab="settings" onclick="App.goto('settings')" aria-label="설정">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -2763,14 +2830,12 @@ var App = (function () {
     var html;
     if (skin === 'twitter') {
       if (st.route === 'home') html = viewXHome();
-      else if (st.route === 'calendar') html = viewCalendar();
       else if (st.route === 'stats') html = viewStats();
       else if (st.route === 'budget') html = viewBudget();
       else html = viewSettings();
     } else {
-      /* 기본(Dime) 스킨 */
+      /* 기본(Dime) 스킨 — 달력은 홈에 합쳐져 있다 */
       if (st.route === 'home') html = viewHome();
-      else if (st.route === 'calendar') html = viewCalendar();
       else if (st.route === 'stats') html = viewStatsDime();
       else if (st.route === 'budget') html = viewBudgetDime();
       else html = viewSettings();
@@ -3019,24 +3084,109 @@ var App = (function () {
       '<div class="credit-after">' + chipHtml + '</div></div>';
   }
 
-  /* 카드별 현황 (Dime 홈) — 카드 고유 컬러 점 + 이름 + 사용액 가로 캡슐 칩. 누르면 통계 */
+  /* 카드별 현황 (Dime 홈) — 카드 고유 컬러 점 + 이름 + 사용액 가로 캡슐 칩.
+     칩을 누르면 그 카드의 이번 달 지출내역 시트, 타일 빈 곳을 누르면 통계로 간다. */
   function homeCardsTileHtml(s) {
     var rows = (db.cards || []).map(function (c) {
-      return { name: c.name, color: c.color || 'var(--card-color)', v: s.byCard[c.id] || 0 };
+      return { key: c.id, name: c.name, color: c.color || 'var(--card-color)', v: s.byCard[c.id] || 0 };
     });
     var others = s.byCard['__none__'] || 0;
-    if (others > 0) rows.push({ name: '기타 카드', color: 'var(--card-color)', v: others });
+    if (others > 0) rows.push({ key: '__none__', name: '기타 카드', color: 'var(--card-color)', v: others });
     var h = '<div class="tile cards-tile dm-chips" data-tile="cards" role="button" tabindex="0" onclick="App.goto(\'stats\')" aria-label="카드별 현황 · 통계 보기">';
     if (!rows.length) {
       h += '<span class="dm-chip dm-chip-empty">등록된 카드 없음</span>';
     } else {
       rows.forEach(function (r) {
         var disp = String(r.name || '').replace(/\s*카드\s*$/, '') || r.name;
-        h += '<span class="dm-chip" title="' + esc(r.name) + '"><i style="background:' + r.color + '"></i><span class="cc-name">' + esc(disp) + '</span><b>' + fmt(r.v) + '</b></span>';
+        h += '<button type="button" class="dm-chip" data-card-key="' + esc(r.key) + '" title="' + esc(r.name) + '"' +
+          ' aria-label="' + esc(r.name) + ' ' + esc(monthTitle(st.ym)) + ' 지출내역 보기"' +
+          ' onclick="event.stopPropagation();App.openCardDetail(\'' + esc(r.key) + '\')">' +
+          '<i style="background:' + r.color + '"></i><span class="cc-name">' + esc(disp) + '</span><b>' + fmt(r.v) + '</b></button>';
       });
     }
     h += '</div>';
     return h;
+  }
+
+  /* ---- 카드별 지출내역 시트 ----
+     홈 카드 칩·행과 똑같은 기준: CORE.monthFull(db, ym).entries 중 그 달(1일~말일)에
+     해당 신용카드(method === 'credit')로 결제된 지출만 모은다(할부 월납분·카드 결제 정기 구독 포함).
+     합계는 홈 칩이 쓰는 s.byCard[key]와 같은 값이다. */
+  function cardDetailData(key, ym) {
+    ym = ym || st.ym;
+    var s = CORE.monthFull(db, ym);
+    key = String(key || '__none__');
+    var c = key === '__none__' ? null : cardById(key);
+    var tc = themeColors();
+    var color = c ? (CORE.normHex(c.color) || tc.card) : tc.card;
+    var name = c ? (c.name || '신용카드') : (key === '__none__' ? '기타 카드' : '삭제된 카드');
+    var list = s.entries.filter(function (e) {
+      return e.type === 'expense' && e.method === 'credit' && (e.cardId || '__none__') === key;
+    });
+    list.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return b.amount - a.amount;
+    });
+    var total = list.reduce(function (a, e) { return a + e.amount; }, 0);
+    var instCount = list.filter(function (e) { return e.kind === 'installment'; }).length;
+    return {
+      key: key, ym: ym, month: monthTitle(ym), name: name, color: color,
+      entries: list, total: total, byCard: s.byCard[key] || 0,
+      count: list.length, instCount: instCount
+    };
+  }
+  function cdItemHtml(e) {
+    var cat = catName(e.type, e.catId);
+    var isFixed = e.kind === 'fixed';
+    var nm = isFixed ? (e.name || '정기') : ((e.memo || '').trim() || cat);
+    var bits = [cat];
+    if (isFixed) bits.push('정기');
+    if (e.kind === 'installment') {
+      bits.push(e.settled ? (e.seq >= e.seqTo ? e.seq + '회차 완납' : e.seq + '~' + e.seqTo + '회차 완납') : e.seq + '/' + e.months + '회차');
+    }
+    var id = e.txId || e.subId || '';
+    return '<button type="button" class="cd-item" data-kind="' + e.kind + '" data-id="' + esc(id) + '"' +
+      ' onclick="App.openEntry(\'' + e.kind + '\',\'' + esc(id) + '\')">' +
+      '<span class="cd-ic" style="background:' + dimeTileBg(e.type, e.catId) + '">' + entryIcon(e) + '</span>' +
+      '<span class="cd-mid"><span class="cd-nm">' + esc(nm) + '</span>' +
+      '<span class="cd-meta">' + esc(bits.join(' · ')) + '</span></span>' +
+      '<span class="cd-amt">-' + fmt(e.amount) + '<i>원</i></span></button>';
+  }
+  function cardDetailSheetHtml(d) {
+    var h = '<div class="sheet cd-sheet" data-cd-key="' + esc(d.key) + '" data-cd-ym="' + esc(d.ym) + '"' +
+      ' data-cd-total="' + d.total + '" data-cd-count="' + d.count + '" data-cd-bycard="' + d.byCard + '">';
+    h += '<div class="cd-head"><div class="cd-titles">' +
+      '<span class="cd-dot" style="background:' + d.color + '"></span>' +
+      '<span class="cd-name">' + esc(d.name) + '</span>' +
+      '<span class="cd-month">' + esc(d.month) + '</span></div>' +
+      '<button type="button" class="cd-close" onclick="App.closeModal()" aria-label="카드 내역 닫기">✕</button></div>';
+    h += '<div class="sh-body cd-body">';
+    h += '<div class="cd-sum"><div class="cd-sum-l"><span>총 사용액</span><span class="cd-cnt">' + d.count + '건</span></div>' +
+      '<div class="cd-total">' + fmt(d.total) + '<i>원</i></div>' +
+      (d.instCount ? '<div class="cd-note">할부 ' + d.instCount + '건은 이번 달 회차 금액으로 포함했어요</div>' : '') +
+      '</div>';
+    if (!d.entries.length) {
+      h += '<div class="cd-empty">이번 달 사용 내역이 없어요</div>';
+    } else {
+      var groups = [];
+      d.entries.forEach(function (e) {
+        var g = groups[groups.length - 1];
+        if (!g || g.date !== e.date) { g = { date: e.date, sum: 0, items: [] }; groups.push(g); }
+        g.items.push(e); g.sum += e.amount;
+      });
+      h += '<div class="cd-list">';
+      groups.forEach(function (g) {
+        var p = g.date.split('-').map(Number);
+        h += '<div class="cd-day"><span>' + p[1] + '월 ' + p[2] + '일 (' + dowOf(g.date) + ')</span><b>-' + fmt(g.sum) + '원</b></div>';
+        g.items.forEach(function (e) { h += cdItemHtml(e); });
+      });
+      h += '</div>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+  function openCardDetailSheet(key, ym) {
+    showModal(cardDetailSheetHtml(cardDetailData(key, ym)));
   }
 
   /* 오늘(선택일) 지출 — Dime: TODAY · MM.DD 헤더 + 구분선 없는 내역 리스트 */
@@ -3067,28 +3217,36 @@ var App = (function () {
     return h;
   }
 
-  /* Dime 홈 헤더 — 전폭 고정 순백 헤더: 좌·우 원형 #f6f6f6 버튼 + 가운데 YYYY.MM ⌄ 캡슐 */
+  /* Dime 홈 헤더 — 전폭 고정 순백 헤더: 좌·우 원형 #f6f6f6 버튼 + 가운데 YYYY.MM ⌄ 캡슐.
+     가운데 캡슐을 누르면 홈 안의 달력으로 부드럽게 내려간다. */
   function dimeHeadHome() {
     return '<header class="vhead home-head dm-head dm-head3">' +
       '<button type="button" class="dm-round" onclick="App.step(-1)" aria-label="이전 달">' + DIME_ICON_LEFT + '</button>' +
-      '<button type="button" class="dm-pill" onclick="App.goto(\'calendar\')" aria-label="달력 보기">' + dimeYm(st.ym) + DIME_ICON_DOWN + '</button>' +
+      '<button type="button" class="dm-pill" onclick="App.scrollToCal()" aria-label="달력 보기">' + dimeYm(st.ym) + DIME_ICON_DOWN + '</button>' +
       '<button type="button" class="dm-round" onclick="App.step(1)" aria-label="다음 달">' + DIME_ICON_RIGHT + '</button>' +
       '</header>';
   }
+  /* 홈 달력 머리줄 — 월 제목 + 오늘 버튼 */
+  function homeCalHeadHtml() {
+    return '<div class="dm-cal-head"><span class="dm-cal-title">' + monthTitle(st.ym) + '</span>' +
+      '<button type="button" class="dm-cal-today" onclick="App.today()" aria-label="오늘로 이동">오늘</button></div>';
+  }
 
-  /* 홈 화면 — Dime: 헤더 · 사용 가능 잔액 히어로 · 요약 카드 2개(예산·신용카드) · 카드별 칩 · 오늘 내역 */
+  /* 홈 화면 — Dime: 헤더 · 사용 가능 잔액 히어로 · 요약 카드(예산·신용카드) + 카드별 칩
+     · 월 달력(1일~말일, 범례) · 선택한 날짜 내역(수입·통장·구독·카드) */
   function viewHome() {
     var s = CORE.monthFull(db, st.ym);
     var date = selectedDate();
     var html = dimeHeadHome();
-    html += '<div class="wrap">';
+    html += '<div class="wrap dm-home-wrap">';
     html += heroCardHtml(s);
     html += '<section class="bento dm-sum" aria-label="이번 달 요약">';
     html += homeBudgetTileHtml();
     html += homeCreditTileHtml(s);
     html += homeCardsTileHtml(s);
     html += '</section>';
-    html += todayCardHtml(s, date);
+    html += '<section class="cal-card cal dm-home-cal" id="homeCal" aria-label="이번 달 달력">' + homeCalHeadHtml() + calGrid(s) + '</section>';
+    html += selDayPanel(s, date);
     html += '</div>';
     return html;
   }
@@ -3126,10 +3284,10 @@ var App = (function () {
   }
   function xCardsHtml(s) {
     var rows = (db.cards || []).map(function (c) {
-      return { name: c.name, color: c.color || '#7856FF', v: s.byCard[c.id] || 0 };
+      return { key: c.id, name: c.name, color: c.color || '#7856FF', v: s.byCard[c.id] || 0 };
     });
     var others = s.byCard['__none__'] || 0;
-    if (others > 0) rows.push({ name: '기타 카드', color: '#7856FF', v: others });
+    if (others > 0) rows.push({ key: '__none__', name: '기타 카드', color: '#7856FF', v: others });
     var total = rows.reduce(function (a, r) { return a + r.v; }, 0);
     var max = Math.max.apply(null, rows.map(function (r) { return r.v; }).concat([1]));
     var cb = CORE.cardBillSummary(db, st.ym, s);
@@ -3138,10 +3296,12 @@ var App = (function () {
     rows.forEach(function (r) {
       var pct = Math.round((r.v / max) * 100);
       var share = total ? Math.round(r.v / total * 100) : 0;
-      h += '<div class="x-cardrow"><div class="x-cardtop"><span class="x-carddot" style="background:' + r.color + '"></span>' +
+      h += '<button type="button" class="x-cardrow" data-card-key="' + esc(r.key) + '"' +
+        ' aria-label="' + esc(r.name) + ' ' + esc(monthTitle(st.ym)) + ' 지출내역 보기"' +
+        ' onclick="App.openCardDetail(\'' + esc(r.key) + '\')"><div class="x-cardtop"><span class="x-carddot" style="background:' + r.color + '"></span>' +
         '<span class="x-cardname">' + esc(r.name) + '</span>' +
         '<span class="x-cardamt">' + fmt(r.v) + '원</span><span class="x-cardpc">' + share + '%</span></div>' +
-        '<div class="x-cardbar"><i style="width:' + Math.max(r.v ? 6 : 0, pct) + '%;background:' + r.color + '"></i></div></div>';
+        '<div class="x-cardbar"><i style="width:' + Math.max(r.v ? 6 : 0, pct) + '%;background:' + r.color + '"></i></div></button>';
     });
     h += '<div class="x-cards-sum">이번 달 카드 사용액 <b>' + fmt(s.cardOut) + '원</b> · 카드대금 <b>' + fmt(cb.paid) + '원</b><br>' + creditChipText(cb) + '</div>';
     h += '</section>';
@@ -4843,11 +5003,14 @@ var App = (function () {
   var api = {
     goto: function (route) {
       if (route === 'list') route = 'stats';   /* 옛 링크·북마크 호환 */
+      /* 달력은 이제 홈에 합쳐졌다 — 옛 'calendar' 링크는 홈으로(트위터는 달력 패널로) */
+      var fromCalendar = route === 'calendar';
+      if (fromCalendar) route = 'home';
       /* 설정에 들어오면 접기 카드는 모두 닫힌 상태로 */
       if (route !== 'settings') {
         st.themeOpen = false; st.subsOpen = false; st.instOpen = false; st.settledOpen = false;
       }
-      if (route === 'home') st.xTab = 'feed';
+      if (route === 'home') st.xTab = fromCalendar ? 'calendar' : 'feed';
       st._scroll = 0;
       st.route = route;
       if (route !== 'budget') st.budgetId = null;
@@ -4911,6 +5074,17 @@ var App = (function () {
       st._scroll = 0;
       render();
       document.getElementById('scr').scrollTop = 0;
+    },
+    /* 홈 상단 월 캡슐 → 홈 안의 달력 섹션으로 부드럽게 내려가기(고정 헤더 높이만큼 여유) */
+    scrollToCal: function () {
+      var el = document.getElementById('homeCal');
+      var scr = document.getElementById('scr');
+      if (!el || !scr) return;
+      var hdr = scr.querySelector('.vhead, .x-topbar');
+      var gap = (hdr ? hdr.getBoundingClientRect().height : 64) - 12;
+      var top = Math.max(0, el.getBoundingClientRect().top - scr.getBoundingClientRect().top + scr.scrollTop - gap);
+      st._scroll = top;
+      if (scr.scrollTo) scr.scrollTo({ top: top, behavior: 'smooth' }); else scr.scrollTop = top;
     },
     tapDay: function (d) {
       if (!d) return;
@@ -5149,6 +5323,9 @@ var App = (function () {
       if (!tx) return;
       openInput({ tx: tx });
     },
+    /* 홈 카드 칩·행 → 그 달 그 카드의 지출내역 바텀 시트 */
+    openCardDetail: function (key, ym) { openCardDetailSheet(key, ym); },
+    cardDetailData: function (key, ym) { return cardDetailData(key, ym); },
     deleteTx: function (id) {
       var tx = (db.transactions || []).filter(function (x) { return x.id === id; })[0];
       var msg = tx && isInst(tx)
@@ -5748,7 +5925,9 @@ var App = (function () {
     var h = (location.hash || '').replace('#', '');
     if (h === 'input') { if (!st.input) openInput(); return; }
     if (h === 'list') { h = 'stats'; history.replaceState(null, '', '#stats'); }
-    if (['home', 'calendar', 'stats', 'budget', 'settings'].indexOf(h) >= 0) {
+    /* 옛 #calendar 링크는 홈으로(트위터는 달력 패널로) */
+    if (h === 'calendar') { st.xTab = 'calendar'; h = 'home'; history.replaceState(null, '', '#home'); }
+    if (['home', 'stats', 'budget', 'settings'].indexOf(h) >= 0) {
       if (h !== st.route) { st.route = h; st._scroll = 0; }
       hideModal();
       render();
