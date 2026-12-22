@@ -1251,6 +1251,435 @@ body.skin-minihompy .refreshhint{padding:0 10px 10px}
 body.skin-minihompy .strow .nm, body.skin-minihompy .item .nm{font-weight:700}
 body.skin-minihompy .donutwrap{flex:0 0 104px;width:104px;height:104px}
 body.skin-minihompy .donutwrap svg{width:104px;height:104px}
+/* ============================================================
+   스킨: 기본(Dime) — 순백 #ffffff · 테두리/그림자 0 · 연회색 면(#f6f6f6/#fbfbfb)
+   body.skin-dime (기본 스킨, 예전 'bento' 값도 여기로 온다)
+   ============================================================ */
+body.skin-dime{
+  --bg:#ffffff; --card:#ffffff; --ink:#010101; --sub:#a6a6a6; --line:#ececec;
+  --shadow:none; --shadow-float:none; --r:24px; --r-sm:20px;
+  background:#ffffff; color:var(--ink);
+  font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+}
+body.skin-dime #phone{background:#ffffff;box-shadow:0 0 60px rgba(20,30,40,.05)}
+body.skin-dime #scr{background:#ffffff;padding-bottom:16px}
+body.skin-dime .wrap{padding:0 20px}
+body.skin-dime .sect-h{margin:20px 4px 9px}
+body.skin-dime .sect-h b{font-size:13.5px;font-weight:700;color:#6b6b6b;letter-spacing:-.01em}
+body.skin-dime .sect-h .l{font-size:11px;color:#a6a6a6;font-weight:500}
+body.skin-dime .empty{color:#a6a6a6;font-weight:500;font-size:12.5px}
+
+/* ---------- 상단 고정 헤더 (전폭 불투명 순백) ---------- */
+body.skin-dime .vhead{background:#ffffff;color:#010101;padding:calc(env(safe-area-inset-top,0px) + 10px) 20px 10px;min-height:calc(64px + env(safe-area-inset-top,0px))}
+body.skin-dime .vhead .ttl{font-size:21px;font-weight:800;letter-spacing:-.03em;color:#010101}
+body.skin-dime .dm-head{gap:8px}
+body.skin-dime .dm-head3{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:0;justify-items:center}
+body.skin-dime .dm-head3 .dm-round:first-child{justify-self:start}
+body.skin-dime .dm-head3 .dm-pill{justify-self:center}
+body.skin-dime .dm-head3 .dm-round:last-child{justify-self:end}
+body.skin-dime .dm-round{width:44px;height:44px;border-radius:50%;border:0;background:#f6f6f6;color:#1c1c1e;display:grid;place-items:center;padding:0;flex:none;box-shadow:none}
+body.skin-dime .dm-round svg{width:20px;height:20px}
+body.skin-dime .dm-round:active{background:#ececec}
+body.skin-dime .dm-pill{height:40px;padding:0 14px 0 17px;border-radius:999px;background:#f6f6f6;color:#010101;display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:700;letter-spacing:-.01em;border:0;white-space:nowrap;box-shadow:none}
+body.skin-dime .dm-pill svg{width:12px;height:12px;color:#8e8e93}
+body.skin-dime .dm-head .mnav{gap:6px;flex:1;min-width:0}
+body.skin-dime .mnav button, body.skin-dime .nav-btn{width:40px;height:40px;min-width:40px;border:0;background:#f6f6f6;box-shadow:none;border-radius:50%;color:#1c1c1e;font-size:19px;font-weight:500;padding:0;display:grid;place-items:center}
+body.skin-dime .mnav button svg, body.skin-dime .nav-btn svg{width:18px;height:18px}
+body.skin-dime .mnav .ym{font-size:15px;font-weight:700;letter-spacing:-.01em;background:#f6f6f6;border-radius:999px;height:40px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap}
+body.skin-dime .ghost, body.skin-dime .today-pill, body.skin-dime .backbtn{height:38px;border:0;background:#f6f6f6;box-shadow:none;color:#1c1c1e;border-radius:999px;padding:0 14px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+body.skin-dime .backbtn{padding:0 14px 0 10px}
+body.skin-dime .backbtn svg{width:15px;height:15px}
+body.skin-dime .budget-head .bh-left{gap:8px}
+
+/* ---------- 홈: 히어로 (사용 가능 잔액) ---------- */
+body.skin-dime .dm-hero{position:relative;background:transparent;border-radius:0;box-shadow:none;padding:22px 0 0;display:flex;flex-direction:column;align-items:center;color:#010101;text-align:center}
+body.skin-dime .dm-hero .hero-top, body.skin-dime .dm-hero .bhead{justify-content:center;gap:8px;height:30px}
+body.skin-dime .dm-hero .hero-label{font-size:14.5px;font-weight:500;color:#a6a6a6;letter-spacing:-.01em}
+body.skin-dime .dm-hero .hero-amount{margin-top:10px;gap:4px;align-items:baseline;justify-content:center;letter-spacing:-.035em;line-height:1}
+body.skin-dime .dm-hero .hero-amount .num{font-size:52px;font-weight:700;letter-spacing:-.035em;color:#010101}
+body.skin-dime .dm-hero .hero-amount .unit{font-size:26px;font-weight:700;color:#a6a6a6;margin-left:2px}
+body.skin-dime .dm-hero .hero-amount.long .num{font-size:40px}
+body.skin-dime .dm-hero .hero-amount.xlong .num{font-size:30px}
+body.skin-dime .dm-hero .hero-sub{margin-top:13px;font-size:12.5px;font-weight:500;color:#a6a6a6;text-align:center;max-width:100%;letter-spacing:-.005em}
+body.skin-dime .dm-hero .hero-sub b{color:#6b6b6b;font-weight:600}
+body.skin-dime .dm-hero .hero-sub .minus{color:#c7c7cc;margin:0 4px}
+body.skin-dime .dm-skin-chip{position:absolute;top:2px;right:0;height:28px;padding:0 10px;border:0;background:#f6f6f6;box-shadow:none;color:#6b6b6b;font-size:11.5px;font-weight:600;border-radius:999px;display:inline-flex;align-items:center;gap:4px;letter-spacing:-.01em}
+body.skin-dime .dm-skin-chip svg{width:11px;height:11px;stroke:#6b6b6b}
+body.skin-dime .dm-skin-chip:active{background:#ececec}
+
+/* 구독 차감 캡슐 토글 — 회색 캡슐 + 점 + 문구 */
+body.skin-dime .sub-toggle, body.skin-dime .balance-bar .sub-toggle{background:#f6f6f6;color:#6b6b6b;border:0;height:30px;padding:0 12px;font-size:12.5px;font-weight:500;gap:5px;box-shadow:none;border-radius:999px;letter-spacing:-.005em;white-space:nowrap}
+body.skin-dime .sub-toggle .hswitch, body.skin-dime .balance-bar .hswitch{order:-1;width:6px;height:6px;border-radius:50%;background:#c7c7cc;transition:background .15s;top:0;left:0}
+body.skin-dime .sub-toggle .hswitch::after, body.skin-dime .balance-bar .hswitch::after{display:none}
+body.skin-dime .sub-toggle.on, body.skin-dime .balance-bar .sub-toggle.on{background:#f6f6f6;color:#6b6b6b}
+body.skin-dime .sub-toggle.on .hswitch, body.skin-dime .balance-bar .sub-toggle.on .hswitch{background:#3d3d3d;left:0}
+
+/* ---------- 홈: 요약 카드 2개 + 카드 칩 ---------- */
+body.skin-dime .bento.dm-sum{height:auto;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:10px}
+body.skin-dime .dm-sum .cal-tile{display:none}
+body.skin-dime .dm-sumcard{background:#f6f6f6;border-radius:22px;box-shadow:none;padding:15px 14px 14px;min-height:126px;display:flex;flex-direction:column;align-items:stretch;position:relative;overflow:hidden}
+body.skin-dime .dm-sumcard:active{transform:scale(.992)}
+body.skin-dime .dm-sumcard .sc-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+body.skin-dime .sc-lbl{font-size:12.5px;font-weight:600;color:#6b6b6b;letter-spacing:-.01em;white-space:nowrap}
+body.skin-dime .sc-date{font-size:10.5px;font-weight:500;color:#a6a6a6;white-space:nowrap;letter-spacing:-.01em}
+body.skin-dime .sc-amt{margin-top:7px;display:block;white-space:nowrap;line-height:1.1}
+body.skin-dime .sc-amt b{font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:#010101}
+body.skin-dime .sc-amt i{font-style:normal;font-size:13px;font-weight:600;color:#a6a6a6}
+body.skin-dime .sc-amt em{font-style:normal;font-size:13px;font-weight:600;color:#a6a6a6;margin-left:1px}
+body.skin-dime .sc-amt em.none{font-size:15px;color:#a6a6a6}
+body.skin-dime .sc-amt.long b{font-size:18px}
+body.skin-dime .sc-amt.xlong b{font-size:15.5px}
+body.skin-dime .dm-sumcard.over .sc-amt em{color:#010101;font-weight:700}
+body.skin-dime .dm-sumcard .bar{margin-top:11px;height:5px;border-radius:999px;background:#e7e7ea;overflow:hidden}
+body.skin-dime .dm-sumcard .bar i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .3s}
+body.skin-dime .dm-sumcard.over .bar i{background:#010101}
+body.skin-dime .dm-sumcard .sc-foot{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:4px;font-size:10.5px;font-weight:500;color:#a6a6a6;white-space:nowrap;letter-spacing:-.005em}
+body.skin-dime .dm-sumcard .sc-foot b{font-size:11px;font-weight:700;color:#6b6b6b}
+body.skin-dime .credit-tile .credit-after{margin-top:auto;align-self:stretch;background:transparent;border-radius:0;padding:0;font-size:11.5px;font-weight:600;color:#a6a6a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.005em;line-height:1.4}
+body.skin-dime .credit-tile .credit-after b{font-weight:700;color:#010101;font-size:12.5px;letter-spacing:-.015em}
+body.skin-dime .dm-chips{grid-column:1 / -1;display:flex;flex-direction:row;flex-wrap:wrap;gap:5px;background:transparent;border-radius:0;box-shadow:none;padding:2px 0 0;min-height:0;height:auto}
+body.skin-dime .dm-chip{flex:1 1 auto;min-width:0;height:34px;border-radius:999px;background:#f6f6f6;display:flex;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:500;color:#6b6b6b;white-space:nowrap;padding:0 8px;letter-spacing:-.015em}
+body.skin-dime .dm-chip i{width:6px;height:6px;border-radius:50%;flex:none;display:block}
+body.skin-dime .dm-chip .cc-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.skin-dime .dm-chip b{font-weight:700;color:#010101;flex:none}
+body.skin-dime .dm-chip-empty{color:#a6a6a6}
+
+/* ---------- 홈: 오늘 내역 ---------- */
+body.skin-dime .today-tile{margin:22px 0 0;padding:0;background:transparent;border-radius:0;box-shadow:none}
+body.skin-dime .today-tile .today-head{height:20px;padding:0 2px;display:flex;align-items:baseline;justify-content:space-between}
+body.skin-dime .today-title{font-size:11.5px;font-weight:600;letter-spacing:.09em;color:#a6a6a6;text-transform:uppercase}
+body.skin-dime .today-sum{display:inline-flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;color:#a6a6a6;letter-spacing:-.01em}
+body.skin-dime .today-sum span{display:inline-flex;align-items:baseline;white-space:nowrap;font-weight:600;color:#6b6b6b}
+body.skin-dime .today-sum span.inc{color:var(--income-ink)}
+body.skin-dime .today-sum i{font-style:normal;color:#a6a6a6;font-size:11px;margin-left:1px;font-weight:600}
+body.skin-dime .today-tile .items, body.skin-dime .selday .items, body.skin-dime .std{border-top:0;border-radius:0;background:transparent;overflow:visible}
+body.skin-dime .item{background:transparent;border-bottom:0;color:inherit}
+body.skin-dime .today-tile .item{height:61px;min-height:61px;padding:0 2px;gap:12px;align-items:center}
+body.skin-dime .today-tile .item + .item{border-top:0}
+body.skin-dime .item:active{background:#fafafa}
+body.skin-dime .item .ic, body.skin-dime .today-tile .item .ic{width:44px;height:44px;border-radius:14px;font-size:21px;line-height:1;background:#eaedf2;display:grid;place-items:center;flex:none}
+body.skin-dime .item .nm, body.skin-dime .today-tile .item .nm{font-size:16px;font-weight:600;letter-spacing:-.015em;color:#010101;line-height:1.2}
+body.skin-dime .item .meta, body.skin-dime .today-tile .item .meta{margin-top:3px;font-size:12.5px;font-weight:500;color:#a6a6a6;letter-spacing:-.005em}
+body.skin-dime .item .amt, body.skin-dime .today-tile .item .amt{font-size:16px;font-weight:700;letter-spacing:-.01em;color:#010101;white-space:nowrap;display:inline-flex;align-items:baseline;justify-content:flex-end}
+body.skin-dime .item .amt i{font-style:normal;font-weight:600;color:#a6a6a6}
+body.skin-dime .item .amt i.sg{font-size:14px;margin-right:1px}
+body.skin-dime .item .amt i.w{font-size:12.5px;margin-left:1px}
+body.skin-dime .item .amt.inc, body.skin-dime .today-tile .item .amt.inc{color:var(--income-ink)}
+body.skin-dime .item .amt.ex, body.skin-dime .today-tile .item .amt.ex{color:var(--bank-ink)}
+body.skin-dime .item .amt.vio, body.skin-dime .today-tile .item .amt.vio{color:var(--card-ink)}
+body.skin-dime .sd-empty{border-top:0;color:#a6a6a6;font-weight:500;padding:20px 4px}
+
+/* ---------- 하단 아이콘 탭 바 (홈 · 통계 · + 캡슐 · 달력 · 설정) ---------- */
+body.skin-dime #tabs{height:auto;margin:0;padding:2px 14px calc(10px + env(safe-area-inset-bottom,0px));border-radius:0;background:#ffffff;box-shadow:none;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;align-items:center}
+body.skin-dime #tabs button[data-tab]{color:#c7c7cc;font-size:0;gap:0;height:52px;order:0}
+body.skin-dime #tabs button[data-tab] svg{width:24px;height:24px;stroke-width:1.9}
+body.skin-dime #tabs button[data-tab] span{display:none}
+body.skin-dime #tabs button[data-tab='home']{order:1}
+body.skin-dime #tabs button[data-tab='stats']{order:2}
+body.skin-dime #tabs #fabwrap{order:3}
+body.skin-dime #tabs button[data-tab='calendar']{order:4}
+body.skin-dime #tabs button[data-tab='settings']{order:5}
+body.skin-dime #tabs button[data-tab].on{flex-direction:column;background:transparent;color:var(--accent);font-size:0;height:52px;border-radius:0;gap:0}
+body.skin-dime #tabs button[data-tab].on svg{width:24px;height:24px;stroke-width:2.25}
+body.skin-dime #tabs #fab{width:70px;height:42px;border-radius:999px;background:var(--accent);color:#ffffff;font-size:24px;font-weight:400;box-shadow:none;display:grid;place-items:center;padding:0 0 3px;line-height:1}
+body.skin-dime #tabs #fab:active{transform:scale(.96)}
+
+/* ---------- 달력 ---------- */
+body.skin-dime .cal-head{padding-left:20px;padding-right:20px}
+body.skin-dime .cal-head .month-nav{gap:6px}
+body.skin-dime .cal-head h1{font-size:15px;font-weight:700;background:#f6f6f6;border-radius:999px;height:40px;padding:0 16px;display:inline-flex;align-items:center;letter-spacing:-.01em;white-space:nowrap}
+body.skin-dime .cal-head .head-right{gap:6px}
+body.skin-dime .cal-head .home-mini-btn{font-size:12.5px;padding:0 12px;height:36px}
+body.skin-dime .balance-bar{height:56px;padding:0 10px 0 16px;background:#f6f6f6;border-radius:20px;box-shadow:none;margin-top:12px;gap:8px}
+body.skin-dime .bb-label{font-size:12px;font-weight:500;color:#a6a6a6}
+body.skin-dime .bb-amt{font-size:19px;font-weight:700;color:#010101;letter-spacing:-.03em}
+body.skin-dime .bb-amt .unit{font-size:13px;font-weight:600;color:#a6a6a6;margin-left:1px}
+body.skin-dime .balance-bar .sub-toggle{height:30px;font-size:11.5px;padding:0 10px}
+body.skin-dime .cal-card{margin:10px 0 0;padding:12px 10px 10px;background:#ffffff;border-radius:24px;box-shadow:none}
+body.skin-dime .cal-card .weekdays{font-size:11px;font-weight:500;color:#a6a6a6;height:18px;margin-top:0}
+body.skin-dime .cal-card .weekdays .sun{color:#c98a84}
+body.skin-dime .cal-card .weekdays .sat{color:#8aa2c4}
+body.skin-dime .cal-card .cal-grid{margin-top:4px;grid-auto-rows:66px;row-gap:2px}
+body.skin-dime .cal-card .cell{border-radius:14px;padding:5px 1px 0}
+body.skin-dime .cal-card .cell .d{width:24px;height:24px;font-size:12.5px;font-weight:600;color:#1c1c1e}
+body.skin-dime .cal-card .cell.sun .d{color:#d9614f}
+body.skin-dime .cal-card .cell.sat .d{color:#5b7fb0}
+body.skin-dime .cal-card .cell.out .d{color:#c7c7cc}
+body.skin-dime .cal-card .cell.out{opacity:.7}
+body.skin-dime .cal-card .cell.today:not(.sel) .d{box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent-ink);font-weight:700}
+body.skin-dime .cal-card .cell.sel{background:#f6f6f6}
+body.skin-dime .cal-card .cell.sel .d{background:var(--accent);color:#ffffff;font-weight:700}
+body.skin-dime .cal-card .amts{margin-top:3px;gap:1px}
+body.skin-dime .cal-card .amt{font-size:10px;font-weight:600;letter-spacing:-.04em}
+body.skin-dime .cal-card .amt.income{font-size:9px;font-weight:700}
+body.skin-dime .cal-card .amt.long{font-size:8.5px;letter-spacing:-.06em}
+body.skin-dime .cal-card .amt.xlong{font-size:7.5px;letter-spacing:-.07em}
+body.skin-dime .cal-card .amt.income.long{font-size:8px}
+body.skin-dime .cal-card .amt.income.xlong{font-size:7px}
+body.skin-dime .cal-card .amt.bank.long, body.skin-dime .cal-card .amt.bank.xlong{font-size:8px}
+body.skin-dime .cal-card .amt.bank.xlong{font-size:7px}
+body.skin-dime .cal-card .bars{margin-top:3px}
+body.skin-dime .calleg{color:#a6a6a6;font-weight:500;margin-top:8px}
+body.skin-dime .selday{background:#fbfbfb;border-radius:24px;box-shadow:none;margin-top:10px;padding-bottom:4px}
+body.skin-dime .sd-head{padding:15px 16px 0}
+body.skin-dime .sd-date{font-size:15px;font-weight:700;letter-spacing:-.02em;color:#010101}
+body.skin-dime .sd-date .dow{font-size:11.5px;color:#a6a6a6;font-weight:500}
+body.skin-dime .sd-tot{font-size:10.5px;font-weight:500;color:#a6a6a6}
+body.skin-dime .sd-tot b{font-size:12px;font-weight:700}
+body.skin-dime .sd-tot .in b{color:var(--income-ink)}
+body.skin-dime .sd-tot .out b{color:var(--bank-ink)}
+body.skin-dime .sd-add{background:#ffffff;color:#6b6b6b;border-radius:999px;font-weight:600;padding:7px 11px;font-size:11px}
+body.skin-dime .sd-sum{padding:9px 16px 8px;font-size:10.5px;font-weight:500;color:#a6a6a6;gap:3px 10px}
+body.skin-dime .sd-sum b{font-size:11.5px;font-weight:700}
+body.skin-dime .selday .items{border-top:0;border-radius:0}
+body.skin-dime .selday .item{height:auto;min-height:58px;padding:7px 16px;gap:12px}
+body.skin-dime .selday .item .ic{width:40px;height:40px;border-radius:13px;font-size:19px}
+body.skin-dime .selday .item .nm{font-size:15px;font-weight:600;letter-spacing:-.015em}
+body.skin-dime .selday .item .meta{font-size:12px;font-weight:500;color:#a6a6a6;margin-top:2px}
+body.skin-dime .selday .item .amt{font-size:15px}
+
+/* ---------- 통계 ---------- */
+body.skin-dime .sttabs{display:inline-flex;width:auto;margin:12px 0 0 auto;background:#f2f2f2;border-radius:999px;padding:3px;gap:0;float:right}
+body.skin-dime .sttabs button{flex:0 0 auto;border-radius:999px;padding:0 15px;height:34px;font-size:12.5px;font-weight:600;color:#a6a6a6;background:transparent;box-shadow:none;white-space:nowrap;letter-spacing:-.005em}
+body.skin-dime .sttabs button.on{background:var(--accent);color:#ffffff;font-weight:700;box-shadow:none}
+body.skin-dime .sttabs + .stsum, body.skin-dime .sttabs + .ycard, body.skin-dime .sttabs + .dm-hero-card{clear:both}
+body.skin-dime .dm-hero-card{background:#fbfbfb;border-radius:24px;box-shadow:none;padding:16px 16px 15px;margin-top:14px}
+body.skin-dime .dm-hero-card .hctop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px;height:18px}
+body.skin-dime .dm-hero-card .hctop .ghost{height:30px;padding:0 11px;font-size:11.5px;margin-top:-6px}
+body.skin-dime .dm-hero-card .lbl, body.skin-dime .stsum .lbl, body.skin-dime .ycard .lbl{font-size:12.5px;font-weight:600;color:#6b6b6b;letter-spacing:-.01em;line-height:1.3}
+body.skin-dime .dm-hero-card .hc-date{font-size:11px;font-weight:500;color:#a6a6a6;white-space:nowrap;letter-spacing:-.005em}
+body.skin-dime .dm-hero-card .big, body.skin-dime .stsum .big, body.skin-dime .ycard .big{font-size:40px;font-weight:700;letter-spacing:-.035em;margin:5px 0 4px;line-height:1.05;padding:0 2px;font-variant-numeric:tabular-nums}
+body.skin-dime .dm-hero-card .big small, body.skin-dime .stsum .big small, body.skin-dime .ycard .big small{font-size:20px;font-weight:700;color:#a6a6a6;margin-left:3px;letter-spacing:-.01em}
+body.skin-dime .dchart{margin-top:8px;height:92px;display:flex;align-items:stretch}
+body.skin-dime .dchart .col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+body.skin-dime .dchart .cval{height:14px;line-height:14px;font-size:11px;font-weight:700;letter-spacing:-.015em;color:#010101;white-space:nowrap}
+body.skin-dime .dchart .cbar{display:block;width:30px;border-radius:999px;background:#efefef}
+body.skin-dime .dchart .col.active .cbar{background:#1c1c1e}
+body.skin-dime .dchart .clab{margin-top:7px;height:14px;line-height:14px;font-size:11px;font-weight:500;color:#a6a6a6;white-space:nowrap}
+body.skin-dime .dchart .col.active .clab{color:#010101;font-weight:700}
+body.skin-dime .dchart.dchart-12 .cbar{width:10px}
+body.skin-dime .dchart.dchart-12 .cval{height:12px;line-height:12px;font-size:9px}
+body.skin-dime .dchart.dchart-12 .clab{font-size:10px;margin-top:6px}
+body.skin-dime .dm-hero-card .r3, body.skin-dime .stsum .r3, body.skin-dime .ycard .r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;border-top:1px solid #ececec;padding-top:11px;margin-top:12px}
+body.skin-dime .dm-hero-card .r3>div, body.skin-dime .stsum .r3>div, body.skin-dime .ycard .r3>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+body.skin-dime .dm-hero-card .r3 span, body.skin-dime .stsum .r3 span, body.skin-dime .ycard .r3 span{font-size:10.5px;color:#a6a6a6;font-weight:500}
+body.skin-dime .dm-hero-card .r3 b, body.skin-dime .stsum .r3 b, body.skin-dime .ycard .r3 b{font-size:12.5px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.skin-dime .dm-hero-card .hint{color:#a6a6a6;font-weight:500;padding:0 2px}
+
+/* 카테고리 분할 스택 바 + 3열 범례 */
+body.skin-dime .dm-split{margin:18px 0 0;padding:0 2px}
+body.skin-dime .dm-split .split-head{display:flex;align-items:baseline;justify-content:space-between;padding:0}
+body.skin-dime .dm-split .split-head .t{font-size:12px;font-weight:600;color:#6b6b6b;letter-spacing:-.005em}
+body.skin-dime .dm-split .split-head .r{font-size:11px;font-weight:500;color:#a6a6a6}
+body.skin-dime .dm-split .stack{margin-top:9px;display:flex;gap:3px;height:13px}
+body.skin-dime .dm-split .stack i{display:block;height:100%;border-radius:999px;min-width:4px}
+body.skin-dime .dm-split .legend{margin-top:11px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:12px;row-gap:7px;padding:0;list-style:none;margin-left:0}
+body.skin-dime .dm-split .legend li{display:flex;align-items:center;gap:5px;height:15px;white-space:nowrap;min-width:0}
+body.skin-dime .dm-split .legend li i{width:7px;height:7px;border-radius:50%;flex:none;display:block}
+body.skin-dime .dm-split .legend li span{font-size:11.5px;font-weight:500;color:#6b6b6b;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.skin-dime .dm-split .legend li b{margin-left:auto;font-size:11.5px;font-weight:700;color:#010101;letter-spacing:-.01em;flex:none}
+
+/* #fbfbfb 카테고리 그룹 (통계 · 연간 · 예산 공통) */
+body.skin-dime .stcard.dm-group{background:#fbfbfb;border-radius:24px;box-shadow:none;overflow:hidden;padding:4px 8px}
+body.skin-dime .stcard.dm-group .strow{background:transparent;border-bottom:0;padding:10px 8px;gap:10px;align-items:center;color:inherit}
+body.skin-dime .stcard.dm-group .strow.open{background:transparent}
+body.skin-dime .strow .ic{width:34px;height:34px;border-radius:11px;font-size:17px;background:#eaedf2;display:grid;place-items:center;flex:none}
+body.skin-dime .strow .mid{flex:1;min-width:0}
+body.skin-dime .strow .l1{display:flex;align-items:baseline;gap:7px}
+body.skin-dime .strow .nm{font-size:13px;font-weight:600;color:#010101;letter-spacing:-.01em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.skin-dime .strow .amt{font-size:13px;font-weight:700;letter-spacing:-.02em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+body.skin-dime .strow .pc{font-size:10.5px;font-weight:600;color:#a6a6a6;background:transparent;border-radius:0;padding:0;flex:0 0 auto;min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+body.skin-dime .strow .sbar{display:block;height:5px;border-radius:999px;background:#ececec;margin-top:6px;overflow:hidden}
+body.skin-dime .strow .sbar i{display:block;height:100%;border-radius:999px}
+body.skin-dime .strow .cnt{display:block;font-size:10.5px;color:#a6a6a6;font-weight:500;margin-top:4px}
+body.skin-dime .std{background:#ffffff;border-radius:16px;margin:0 0 8px;padding:2px 0}
+body.skin-dime .std .item{background:transparent;border-bottom:0;padding:7px 10px;gap:10px;align-items:center;min-height:48px;height:auto}
+body.skin-dime .std .item .ic{width:32px;height:32px;border-radius:10px;font-size:16px}
+body.skin-dime .std .item .nm{font-size:13px;font-weight:600;letter-spacing:-.01em}
+body.skin-dime .std .item .meta{font-size:11px;font-weight:500;color:#a6a6a6;margin-top:2px}
+body.skin-dime .std .item .amt{font-size:13px;font-weight:700}
+body.skin-dime .std .item .amt i.sg{font-size:12px}
+body.skin-dime .std .item .amt i.w{font-size:11px}
+body.skin-dime .st-note{color:#a6a6a6;font-weight:500;font-size:10.5px}
+
+/* 연간 통계 — 월별 지출 리스트 · 할부 토글 */
+body.skin-dime .dm-ylist{padding:6px 10px}
+body.skin-dime .dm-ylist .yrow{background:transparent;border-bottom:0;padding:8px 6px;gap:10px;color:inherit}
+body.skin-dime .dm-ylist .yrow.now{background:transparent}
+body.skin-dime .dm-ylist .yrow .mm{flex:0 0 34px;font-size:12px;font-weight:600;color:#6b6b6b;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+body.skin-dime .dm-ylist .yrow.now .mm{color:var(--accent-ink);font-weight:700}
+body.skin-dime .dm-ylist .ybar{flex:1;min-width:0;height:5px;border-radius:999px;background:#ececec;overflow:hidden}
+body.skin-dime .dm-ylist .ybar i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .3s}
+body.skin-dime .dm-ylist .yrow .amt{flex:0 0 auto;font-size:12.5px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:70px;text-align:right}
+body.skin-dime .dm-ylist .yrow .amt.zero{color:#c7c7cc}
+body.skin-dime .ytgrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;border-top:1px solid #ececec;padding-top:12px}
+body.skin-dime .ytgrow .k{font-size:11.5px;font-weight:600;color:#6b6b6b;letter-spacing:-.005em;flex:1;min-width:0}
+body.skin-dime .ysegbox{display:flex;background:#f2f2f2;border-radius:999px;padding:3px;gap:0;flex:0 0 auto}
+body.skin-dime .ysegbox button{border:0;background:transparent;border-radius:999px;padding:0 11px;height:30px;font-size:11px;font-weight:600;color:#a6a6a6;letter-spacing:-.005em;line-height:1;white-space:nowrap}
+body.skin-dime .ysegbox button.on{background:var(--accent);color:#ffffff;box-shadow:none;font-weight:700}
+body.skin-dime .ythint{font-size:10.5px;font-weight:500;color:#a6a6a6;margin-top:9px;letter-spacing:-.005em;line-height:1.45}
+
+/* ---------- 예산 ---------- */
+body.skin-dime .bbig.dm-hero-card .rem, body.skin-dime .bbig .rem{font-size:40px;font-weight:700;letter-spacing:-.035em;margin:6px 0 2px;line-height:1.05;padding:0 2px;font-variant-numeric:tabular-nums}
+body.skin-dime .bbig .rem small{font-size:20px;font-weight:700;color:#a6a6a6;margin-left:3px;letter-spacing:-.01em}
+body.skin-dime .bbig .rem.ex{color:var(--bank-ink)}
+body.skin-dime .bbig .per{font-size:11.5px;font-weight:500;color:#a6a6a6;margin-top:3px;padding:0 2px;letter-spacing:-.005em}
+body.skin-dime .bbig .sub2{font-size:11.5px;color:#6b6b6b;font-weight:500;padding:0 2px;margin-top:8px;line-height:1.45}
+body.skin-dime .bbig .bar{height:6px;border-radius:999px;background:#e7e7ea;overflow:hidden;margin:15px 0 8px}
+body.skin-dime .bbig .bar i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .3s}
+body.skin-dime .bbig .bar i.warn{background:var(--accent)}
+body.skin-dime .bbig .bar i.over{background:#010101}
+body.skin-dime .bbig .barfoot{display:flex;justify-content:space-between;font-size:11px;color:#a6a6a6;font-weight:500;padding:0 2px}
+body.skin-dime .bbig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+body.skin-dime .kbox{background:#ffffff;border-radius:16px;padding:11px 12px}
+body.skin-dime .kbox .k{font-size:10.5px;color:#a6a6a6;font-weight:500;margin-bottom:4px;line-height:1.3}
+body.skin-dime .kbox .v{font-size:14px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+body.skin-dime .bbig .daily{background:#ffffff;border-radius:16px;padding:12px 13px;display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+body.skin-dime .bbig .daily .k{font-size:11.5px;font-weight:500;color:#6b6b6b}
+body.skin-dime .bbig .daily b{font-size:17px;font-weight:700;letter-spacing:-.02em;color:#010101;font-variant-numeric:tabular-nums}
+body.skin-dime .chips{display:flex;gap:7px;overflow-x:auto;padding:14px 0 2px;margin:0;scrollbar-width:none}
+body.skin-dime .chip{flex:0 0 auto;border:0;background:#f6f6f6;color:#6b6b6b;font-size:12px;font-weight:600;padding:8px 13px;border-radius:999px;letter-spacing:-.005em}
+body.skin-dime .chip.on{background:var(--accent);color:#ffffff;font-weight:700}
+body.skin-dime .dm-group.dm-top{background:#fbfbfb;border-radius:24px;padding:14px 12px 8px}
+body.skin-dime .dm-top .stack{display:flex;gap:3px;height:13px;margin:0 4px 6px}
+body.skin-dime .dm-top .stack i{display:block;height:100%;border-radius:999px;min-width:4px}
+body.skin-dime .dm-catrow{display:flex;align-items:center;gap:10px;padding:8px 4px}
+body.skin-dime .dm-catrow .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:none;line-height:1}
+body.skin-dime .dm-cmain{flex:1;min-width:0}
+body.skin-dime .dm-c1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+body.skin-dime .dm-c1 .nm{font-size:13px;font-weight:600;color:#010101;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.skin-dime .dm-c1 .amt{font-size:11.5px;font-weight:600;color:#a6a6a6;white-space:nowrap;flex:none}
+body.skin-dime .dm-c1 .amt b{font-size:13px;font-weight:700;color:#010101;letter-spacing:-.02em}
+body.skin-dime .dm-c2{display:flex;align-items:center;gap:8px;margin-top:5px}
+body.skin-dime .dm-c2 .sbar{flex:1;height:5px;border-radius:999px;background:#ececec;overflow:hidden}
+body.skin-dime .dm-c2 .sbar i{display:block;height:100%;border-radius:999px}
+body.skin-dime .dm-c2 .pc{flex:none;width:30px;text-align:right;font-size:10.5px;font-weight:600;color:#a6a6a6;letter-spacing:.01em}
+body.skin-dime .dm-empty-card{background:#fbfbfb;border-radius:24px;padding:30px 16px 18px;text-align:center;margin-top:14px}
+body.skin-dime .dm-empty-card .t{font-size:13.5px;font-weight:600;color:#6b6b6b;margin-bottom:16px}
+body.skin-dime .dm-empty-card .btn{background:var(--accent);border-radius:16px;font-weight:700}
+
+/* ---------- 설정 ---------- */
+body.skin-dime .skincard, body.skin-dime .themecard, body.skin-dime .seccard, body.skin-dime .slist{background:#fbfbfb;border-radius:24px;box-shadow:none;overflow:hidden}
+body.skin-dime .skincard{padding:15px 16px 14px;margin-top:2px}
+body.skin-dime .skincard-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:11px}
+body.skin-dime .skincard-h b{font-size:14px;font-weight:700;color:#010101;letter-spacing:-.01em}
+body.skin-dime .skincard-h span{font-size:11px;font-weight:500;color:#a6a6a6;white-space:nowrap}
+body.skin-dime .skinopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+body.skin-dime .skinopt{border:0;background:#ffffff;border-radius:16px;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#6b6b6b;min-width:0;line-height:1.2}
+body.skin-dime .skinopt .sdot{width:12px;height:12px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(20,30,40,.12);flex:none}
+body.skin-dime .skinopt b{font-size:11.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;color:#010101}
+body.skin-dime .skinopt small{font-size:9px;font-weight:500;color:#a6a6a6;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body.skin-dime .skinopt.on{background:var(--accent)}
+body.skin-dime .skinopt.on b{color:#ffffff;font-weight:700}
+body.skin-dime .skinopt.on small{color:#ffffff;opacity:.72}
+body.skin-dime .skinopt.on .sdot{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+body.skin-dime .skinhint{font-size:10.5px;color:#a6a6a6;font-weight:500;margin-top:10px;line-height:1.45}
+body.skin-dime .themecard{margin-top:10px;padding:0 16px}
+body.skin-dime .themerow{padding:15px 2px;min-height:52px}
+body.skin-dime .themerow b{font-size:14px;font-weight:700;color:#010101;letter-spacing:-.01em}
+body.skin-dime .themerow:active, body.skin-dime .secrow:active{opacity:.6}
+body.skin-dime .tchev{stroke:#a6a6a6}
+body.skin-dime .tprev{background:#ffffff;border-radius:20px;padding:12px}
+body.skin-dime .tprev .bal{background:#fbfbfb;border-radius:16px;box-shadow:none}
+body.skin-dime .tprev-rows{background:#fbfbfb;border-radius:14px}
+body.skin-dime .tprev-row{border-bottom:1px solid #ecf0f4}
+body.skin-dime .tgroup{border-top:1px solid #ecf0f4}
+body.skin-dime .tpal{gap:7px}
+body.skin-dime .tsw-chip{border-radius:10px;box-shadow:inset 0 0 0 1px rgba(20,30,40,.08)}
+body.skin-dime .tcustom{background:#ffffff;border:0;border-radius:999px;color:#6b6b6b;font-weight:600}
+body.skin-dime .resetbtn{background:#ffffff;border:0;border-radius:14px;color:#6b6b6b;font-weight:600}
+body.skin-dime .slist{margin-top:10px}
+body.skin-dime .srow{padding:14px 16px;border-bottom:1px solid #ecf0f4;gap:10px}
+body.skin-dime .srow:last-child{border-bottom:0}
+body.skin-dime .srow .t1{font-size:13.5px;font-weight:600;color:#010101;letter-spacing:-.01em}
+body.skin-dime .srow .t2{font-size:11px;color:#a6a6a6;font-weight:500;margin-top:3px;line-height:1.4}
+body.skin-dime .srow .sic{background:#ffffff;border-radius:11px}
+body.skin-dime .act{border:0;background:#ffffff;color:#6b6b6b;font-size:11.5px;font-weight:600;border-radius:999px;padding:7px 11px}
+body.skin-dime .act.d{color:#c24349;background:#fdeaea}
+body.skin-dime .seccard{margin-top:10px}
+body.skin-dime .secrow{padding:15px 16px;min-height:52px}
+body.skin-dime .secrow>b{font-size:14px;font-weight:700;letter-spacing:-.01em;color:#010101}
+body.skin-dime .secrow .sl{font-size:11px;color:#a6a6a6;font-weight:500}
+body.skin-dime .seccard.open .secrow{border-bottom:1px solid #ecf0f4}
+body.skin-dime .secbody .srow{padding-left:16px;padding-right:16px}
+body.skin-dime .irow{background:transparent;border-bottom:1px solid #ecf0f4;padding:12px 16px;color:inherit}
+body.skin-dime .irow:active{background:#f6f6f6}
+body.skin-dime .irow .iic{background:#ffffff;border-radius:11px}
+body.skin-dime .irow .isub b{color:#6b6b6b}
+body.skin-dime .irow .iprog{background:#ececec}
+body.skin-dime .morebtn{background:transparent;border-top:1px solid #ecf0f4;color:#6b6b6b;font-weight:600}
+body.skin-dime .addrow{padding:10px 16px 14px}
+body.skin-dime .addrow input{background:#ffffff;border:0;border-radius:12px;padding:10px 12px}
+body.skin-dime .addrow button{background:var(--accent);border-radius:999px;padding:0 14px;font-weight:600}
+body.skin-dime .switch{background:#dcdcdf}
+body.skin-dime .switch.on{background:var(--accent)}
+body.skin-dime .switch i{box-shadow:none}
+body.skin-dime .refreshcard{margin-top:10px}
+body.skin-dime .refreshbtn{color:var(--accent-ink);font-weight:600;font-size:13.5px}
+body.skin-dime .refreshhint{color:#a6a6a6;font-weight:500}
+
+/* ---------- 입력·수정 시트 (Dime) ---------- */
+body.skin-dime .modal .bg{background:rgba(16,22,28,.32)}
+body.skin-dime .sheet{border-radius:28px 28px 0 0;background:#ffffff}
+body.skin-dime .sh-head{padding:16px 20px 8px;border-bottom:0}
+body.skin-dime .sh-head .ttl{font-size:17px;font-weight:700;letter-spacing:-.02em;color:#010101}
+body.skin-dime .xbtn{width:32px;height:32px;background:#f6f6f6;color:#6b6b6b;font-size:14px}
+body.skin-dime .sh-body{padding:8px 20px 8px}
+body.skin-dime .sh-foot{padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:0;background:#ffffff}
+body.skin-dime .pill{background:#f2f2f2;border-radius:999px;padding:3px;gap:0;height:42px}
+body.skin-dime .pill button{border-radius:999px;font-size:13px;font-weight:600;color:#a6a6a6;padding:0}
+body.skin-dime .pill button.on{background:var(--accent);color:#ffffff;box-shadow:none;font-weight:700}
+body.skin-dime .pill button.on.e, body.skin-dime .pill button.on.i{color:#ffffff}
+body.skin-dime .amountbox{background:#f6f6f6;border-bottom:0;border-radius:20px;padding:16px 16px;gap:6px;margin-top:4px}
+body.skin-dime .amountbox input{font-size:30px;font-weight:700;letter-spacing:-.03em}
+body.skin-dime .amountbox input::placeholder{color:#c7c7cc}
+body.skin-dime .amountbox span{font-size:17px;font-weight:700;color:#a6a6a6}
+body.skin-dime .field .lb{font-size:12px;font-weight:600;color:#a6a6a6;margin-bottom:6px;letter-spacing:-.01em}
+body.skin-dime .line{background:#f6f6f6;border-radius:14px;padding:12px 14px}
+body.skin-dime .line input, body.skin-dime .line select{font-weight:600}
+body.skin-dime .dateline .dlabel{font-size:14px;font-weight:600}
+body.skin-dime .seg{gap:7px}
+body.skin-dime .seg button{border:0;background:#f6f6f6;border-radius:999px;padding:11px 0;font-size:12.5px;font-weight:600;color:#6b6b6b}
+body.skin-dime .seg button.on{background:var(--accent);color:#ffffff;font-weight:700}
+body.skin-dime .catgrid{gap:8px}
+body.skin-dime .catgrid .cat{border:0;background:#f6f6f6;border-radius:16px;padding:9px 2px 8px;font-size:10.5px;font-weight:600;color:#6b6b6b;gap:3px}
+body.skin-dime .catgrid .cat span{font-size:19px;line-height:21px}
+body.skin-dime .catgrid .cat.on{background:var(--accent);color:#ffffff;font-weight:700}
+body.skin-dime .catsc .cat, body.skin-dime .cardchips button{border:0;background:#f6f6f6;border-radius:999px;color:#6b6b6b;font-weight:600;padding:8px 12px;font-size:12px}
+body.skin-dime .catsc .cat.on, body.skin-dime .cardchips button.on{background:var(--accent);color:#ffffff;font-weight:700}
+body.skin-dime .cardchips button i{width:7px;height:7px}
+body.skin-dime .hint{color:#a6a6a6;font-weight:500;line-height:1.5}
+body.skin-dime .iplist{background:#f6f6f6;border-radius:14px}
+body.skin-dime .iprow{border-bottom:1px solid #e7e7ea}
+body.skin-dime .iprow input{border:0;background:#ffffff;border-radius:10px}
+body.skin-dime .ipsum{color:#6b6b6b;font-weight:600}
+body.skin-dime .setbox{background:#fbf1d9;border:0;border-radius:16px}
+body.skin-dime .setbox .st{color:#6b5a2e}
+body.skin-dime .btn{border-radius:16px;padding:15px 0;font-size:15px;font-weight:700;background:var(--accent);color:#ffffff;letter-spacing:-.01em}
+body.skin-dime .btn:active{background:var(--accent-d)}
+body.skin-dime .btn.sec{background:#f6f6f6;color:#6b6b6b}
+body.skin-dime .btn.danger{background:#fdeaea;color:#c24349}
+body.skin-dime .btn.alt{background:#f6f6f6;color:#3d3d3d;box-shadow:none}
+body.skin-dime .btn.sm{border-radius:14px;padding:11px 0;font-size:13px}
+body.skin-dime .catprev{background:#f6f6f6;border-radius:16px}
+body.skin-dime .catprev .ic{background:#ffffff;border:0;border-radius:14px}
+body.skin-dime .empick button{background:#ffffff;border:0;border-radius:12px}
+body.skin-dime .empick button.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+body.skin-dime .addbtn{background:#ffffff;border:0;color:#6b6b6b;border-radius:14px;font-weight:600}
+body.skin-dime .catrow{border-bottom:1px solid #ecf0f4}
+body.skin-dime .catrow .ic{background:#f6f6f6;border-radius:10px}
+body.skin-dime .calcbtn{width:34px;height:34px;border-radius:12px;background:#ffffff;color:#6b6b6b}
+body.skin-dime .calcbtn.on{background:var(--accent-soft);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent-ring)}
+body.skin-dime .calcpanel{background:#f6f6f6;border-radius:18px;padding:11px 10px 10px}
+body.skin-dime .calcline .exp{color:#a6a6a6;font-weight:600}
+body.skin-dime .calcline .eq{color:#010101;font-weight:700}
+body.skin-dime .calcgrid{gap:6px;grid-auto-rows:38px}
+body.skin-dime .calcgrid button{background:#ffffff;border-radius:12px;box-shadow:none;font-weight:600;color:#1c1c1e}
+body.skin-dime .calcgrid button.op{background:#e9e9ec;color:#1c1c1e;font-weight:700}
+body.skin-dime .calcgrid button.fn{background:#e9e9ec;color:#6b6b6b;font-weight:600}
+body.skin-dime .calcgrid button.eq{background:var(--accent);color:#ffffff;box-shadow:none;font-weight:700}
+body.skin-dime .tcustom input[type=color]::-webkit-color-swatch{border-radius:6px;border-color:rgba(20,30,40,.12)}
+
 </style>
 </head>
 <body>
@@ -1941,10 +2370,10 @@ var CORE = (function () {
 
   /* ================= 색상 테마 (순수 계산 — DOM 없음) ================= */
   var THEME_KEYS = ['accent', 'income', 'bank', 'card'];
-  var THEME_DEFAULTS = { accent: '#2D6A4F', income: '#2E8BF0', bank: '#F2545B', card: '#7B3FE4' };
+  var THEME_DEFAULTS = { accent: '#3D3D3D', income: '#2E8BF0', bank: '#F2545B', card: '#7B3FE4' };
   /* 설정 화면 팔레트 — 파스텔·중간·비비드·딥/모노톤을 8칸×4줄(32색)로 (첫 칸이 기본 색) */
   var THEME_PRESETS = {
-    accent: ['#2D6A4F', '#14C4B8', '#2FA8C7', '#4C8DF0', '#6C5CE7', '#A55EEA', '#E84393', '#F2545B',
+    accent: ['#3D3D3D', '#14C4B8', '#2FA8C7', '#4C8DF0', '#6C5CE7', '#A55EEA', '#E84393', '#F2545B',
       '#12B886', '#39B980', '#8BC34A', '#F5B32B', '#F5893A', '#E67E22', '#E06B8B', '#B36AE2',
       '#0E5CA8', '#1B6FC9', '#5C6BC0', '#6232B6', '#7B2D3A', '#4E5B31', '#5B4A3F', '#2D3436',
       '#7FE0D2', '#A9D9CF', '#C8DEFB', '#D8CFF7', '#F6C6C9', '#FAD9C0', '#FBECC0', '#E2E5EA'],
@@ -2124,10 +2553,10 @@ var App = (function () {
     _xSwipeDir: 0            /* 스와이프로 탭을 넘긴 방향(애니메이션용, 렌더 후 0) */
   };
 
-  /* 화면 스킨 — settings.skin 에 저장, 기본값 'bento' */
-  var SKINS = ['bento', 'twitter', 'minihompy'];
-  var SKIN_NAMES = { bento: '기본(벤토)', twitter: '트위터(X)', minihompy: '미니홈피' };
-  var SKIN_SHORT = { bento: '벤토', twitter: '트위터', minihompy: '미니홈피' };
+  /* 화면 스킨 — settings.skin 에 저장, 기본값 'dime'(기본 Dime · 예전 'bento' 값도 Dime으로 읽는다) */
+  var SKINS = ['dime', 'twitter', 'minihompy'];
+  var SKIN_NAMES = { dime: '기본(Dime)', twitter: '트위터(X)', minihompy: '미니홈피', bento: '기본(Dime)' };
+  var SKIN_SHORT = { dime: 'Dime', twitter: '트위터', minihompy: '미니홈피', bento: 'Dime' };
 
   var PALETTE = ['#4C8DF0', '#0FB9A5', '#7C6CF5', '#F2545B', '#F5A623', '#E84393', '#39B980', '#7B3FE4',
     '#2FA8C7', '#12B886', '#5C6BC0', '#E67E22', '#D9558B', '#8BC34A', '#B36AE2', '#546E7A',
@@ -2167,7 +2596,7 @@ var App = (function () {
     Object.keys(v).forEach(function (k) { root.style.setProperty(k, v[k]); });
     var meta = document.querySelector('meta[name="theme-color"]');
     /* 상단 헤더와 같은 단색으로 고정 — 상태바 경계에 테마 색 띠가 생기지 않게 */
-    if (meta) meta.setAttribute('content', '#F3F4F6');
+    if (meta) meta.setAttribute('content', skinOf() === 'dime' ? '#FFFFFF' : '#F3F4F6');
     return c;
   }
   /* 색을 고른 그룹만 다시 그리지 않고 선택 표시·현재 색 글자만 갱신 (스크롤이 튀지 않게) */
@@ -2308,8 +2737,8 @@ var App = (function () {
     if (d.settings.subReserve === undefined) d.settings.subReserve = true;
     /* 연간 통계 할부 계산 방식 — 아는 값만 남기고, 없으면 기본(월납) */
     if (d.settings.instBasis !== 'principal' && d.settings.instBasis !== 'monthly') delete d.settings.instBasis;
-    /* 화면 스킨 — 'bento' | 'twitter' | 'minihompy', 없거나 잘못됐으면 기본 벤토 */
-    if (SKINS.indexOf(d.settings.skin) < 0) d.settings.skin = 'bento';
+    /* 화면 스킨 — 'dime' | 'twitter' | 'minihompy'. 예전 기본값 'bento'와 알 수 없는 값은 모두 기본(Dime)으로 */
+    if (d.settings.skin === 'bento' || SKINS.indexOf(d.settings.skin) < 0) d.settings.skin = 'dime';
     /* 미니홈피 일촌평 한 줄 메모 — { date, text } */
     if (d.settings.cyNote && typeof d.settings.cyNote === 'object' && typeof d.settings.cyNote.text === 'string' && d.settings.cyNote.text.trim()) {
       d.settings.cyNote = {
@@ -2444,7 +2873,7 @@ var App = (function () {
 
     var data = {
       version: 1,
-      settings: { carryOver: true, subReserve: true, startBalance: 350000, startMonth: prevYm, skin: (db && db.settings && SKINS.indexOf(db.settings.skin) >= 0) ? db.settings.skin : 'bento' },
+      settings: { carryOver: true, subReserve: true, startBalance: 350000, startMonth: prevYm, skin: (db && db.settings && SKINS.indexOf(db.settings.skin) >= 0) ? db.settings.skin : 'dime' },
       cards: cards,
       categories: { expense: exp, income: inc },
       transactions: transactions,
@@ -2522,16 +2951,18 @@ var App = (function () {
   /* ---------------- 화면 스킨 ---------------- */
   function skinOf() {
     var k = db && db.settings && db.settings.skin;
-    return SKINS.indexOf(k) >= 0 ? k : 'bento';
+    return SKINS.indexOf(k) >= 0 ? k : 'dime';
   }
   function applySkin() {
     var skin = skinOf();
     var b = document.body;
     if (!b) return;
     SKINS.forEach(function (k) { b.classList.remove('skin-' + k); });
+    b.classList.remove('skin-bento');
     b.classList.add('skin-' + skin);
     b.setAttribute('data-skin', skin);
-    if (skin !== 'bento') loadSkinFonts();
+    document.documentElement.style.background = skin === 'dime' ? '#ffffff' : '';
+    loadSkinFonts();
   }
   /* 웹 배포용 기본 폰트 — Pretendard(jsDelivr)만 쓴다. 손글씨·둥근 폰트는 쓰지 않고 시스템 고딕으로 대체된다.
      비동기로 붙여서 네트워크가 막혀 있어도 화면·로딩이 멈추지 않고 시스템 고딕으로 안전하게 대체된다. */
@@ -2556,7 +2987,7 @@ var App = (function () {
   function skinSectionHtml() {
     var cur = skinOf();
     var opts = [
-      ['bento', '기본(벤토)', '달력·잔액 타일', '#2D6A4F'],
+      ['dime', '기본(Dime)', '순백 미니멀', '#3D3D3D'],
       ['twitter', '트위터(X)', '타임라인 피드', '#1D9BF0'],
       ['minihompy', '미니홈피', '다이어리 미니룸', '#FF6B35']
     ];
@@ -2602,10 +3033,11 @@ var App = (function () {
       else if (st.route === 'budget') html = viewBudget();
       else html = viewSettings();
     } else {
+      /* 기본(Dime) 스킨 */
       if (st.route === 'home') html = viewHome();
       else if (st.route === 'calendar') html = viewCalendar();
-      else if (st.route === 'stats') html = viewStats();
-      else if (st.route === 'budget') html = viewBudget();
+      else if (st.route === 'stats') html = viewStatsDime();
+      else if (st.route === 'budget') html = viewBudgetDime();
       else html = viewSettings();
     }
     scr.innerHTML = html;
@@ -2682,10 +3114,10 @@ var App = (function () {
   function heroCardHtml(s) {
     var numTxt = fmt(balShown(s));
     var sizeCls = numTxt.length >= 13 ? ' xlong' : (numTxt.length >= 11 ? ' long' : '');
-    return '<section class="hero bal">' +
+    return '<section class="hero bal dm-hero">' +
       '<div class="hero-top bhead"><span class="hero-label t">사용 가능 잔액</span>' + subReserveBtn(s) + '</div>' +
       '<div class="hero-amount v' + sizeCls + '"><span class="num">' + numTxt + '</span><small class="unit">원</small></div>' +
-      balNoteHtml(s) + '</section>';
+      balNoteHtml(s) + skinChipHtml('dm-skin-chip') + '</section>';
   }
   function balanceBarHtml(s) {
     var numTxt = fmt(balShown(s));
@@ -2711,14 +3143,54 @@ var App = (function () {
     return byDay;
   }
 
+  /* ---- Dime(기본) 스킨 헬퍼 ---- */
+  var DIME_TILE_BG = ['#e4f4ec', '#fbf1d9', '#fce6e7', '#e4eefb', '#ece9fb', '#eaedf2', '#e6f4f1', '#fbeae1'];
+  function dimeTileBg(type, catId) {
+    var list = (db && db.categories && db.categories[type]) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === catId) return DIME_TILE_BG[i % DIME_TILE_BG.length];
+    return '#eaedf2';
+  }
+  function dimeYm(ym) { var p = CORE.ymParts(ym); return p.y + '.' + CORE.pad2(p.m); }
+  function dimeRange(start, end) {
+    var a = String(start).split('-'), b = String(end).split('-');
+    return Number(a[1]) + '.' + Number(a[2]) + '–' + Number(b[1]) + '.' + Number(b[2]);
+  }
+  function dimeMethodShort(e) {
+    if (e.method === 'credit') {
+      var c = cardById(e.cardId);
+      var nm = c ? String(c.name || '').replace(/\s+/g, '') : '신용카드';
+      if (!/카드$/.test(nm)) nm += ' 카드';
+      return nm;
+    }
+    return e.method === 'debit' ? '체크카드' : '계좌이체';
+  }
+  var DIME_ICON_LEFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>';
+  var DIME_ICON_RIGHT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>';
+  var DIME_ICON_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5 12 15l5.5-5.5"/></svg>';
+
   function entryItemHtml(e) {
-    var nm = e.kind === 'fixed' ? (e.name || '정기') : catName(e.type, e.catId);
+    if (skinOf() === 'dime') {
+      var isFixed = e.kind === 'fixed';
+      var cat = catName(e.type, e.catId);
+      var nm = isFixed ? (e.name || '정기') : ((e.memo || '').trim() || cat);
+      var metaParts = [isFixed ? '정기' : cat, dimeMethodShort(e)];
+      if (e.kind === 'installment') {
+        metaParts.push(e.settled ? (e.seq >= e.seqTo ? e.seq + '회차 완납' : e.seq + '~' + e.seqTo + '회차 완납') : e.seq + '/' + e.months);
+      }
+      var sign = e.type === 'income' ? '+' : '-';
+      return '<button type="button" class="item" onclick="App.openEntry(\'' + e.kind + '\',\'' + (e.txId || e.subId || '') + '\')">' +
+        '<span class="ic" style="background:' + dimeTileBg(e.type, e.catId) + '">' + entryIcon(e) + '</span>' +
+        '<span class="mid"><span class="nm">' + esc(nm) + '</span>' +
+        '<span class="meta">' + esc(metaParts.join(' · ')) + '</span></span>' +
+        '<span class="amt ' + amtClass(e) + '"><i class="sg">' + sign + '</i>' + fmt(e.amount) + '<i class="w">원</i></span></button>';
+    }
+    var nm0 = e.kind === 'fixed' ? (e.name || '정기') : catName(e.type, e.catId);
     var tag = '';
     if (e.kind === 'installment') tag = instTag(e);
     if (e.kind === 'fixed') tag = '<span class="tag fix">정기</span>';
     return '<button type="button" class="item" onclick="App.openEntry(\'' + e.kind + '\',\'' + (e.txId || e.subId || '') + '\')">' +
       '<span class="ic">' + entryIcon(e) + '</span>' +
-      '<span class="mid"><span class="nm">' + esc(nm) + tag + '</span>' +
+      '<span class="mid"><span class="nm">' + esc(nm0) + tag + '</span>' +
       '<span class="meta">' + esc(methodLabel(e)) + (e.memo ? ' · ' + esc(e.memo) : '') + '</span></span>' +
       '<span class="amt ' + amtClass(e) + '">' + (e.type === 'income' ? '+' : '-') + fmt(e.amount) + '</span></button>';
   }
@@ -2765,30 +3237,28 @@ var App = (function () {
     return h;
   }
 
-  /* 예산 타일 (홈 우상단) — 링 게이지 % · 예산 기간 · 남은/초과 금액. 누르면 예산 화면 */
+  /* 예산 카드 (Dime 홈 좌상단) — 기간 · 남은 금액 · 차콜 미니 바 · 사용/예산 · %. 누르면 예산 화면 */
   function homeBudgetTileHtml() {
     var bud = CORE.findBudgetAt(db, today()) || (db.budgets || [])[0] || null;
-    var pct = 0, ringPct = 0, title = '예산 없음', period = '눌러서 설정', left = '', over = false;
+    var dateTxt = '예산 없음', amtHtml = '<em class="none">눌러서 설정</em>', barW = 0, footL = '', footR = '', over = false, sizeCls = '';
     if (bud) {
       var bs = CORE.budgetStats(db, bud, today(), 'all');
       var ratio = Math.max(0, bs.ratio);
-      pct = Math.round(ratio * 100);
-      ringPct = Math.min(1, ratio);
-      title = bud.label || (Number(String(bud.start).slice(5, 7)) + '월 예산');
-      period = shortDate(bud.start) + '~' + shortDate(bud.end);
-      if (bs.remaining >= 0) left = fmt(bs.remaining) + '원 남음';
-      else { left = fmt(-bs.remaining) + '원 초과'; over = true; }
+      var pct = Math.round(ratio * 100);
+      dateTxt = dimeRange(bud.start, bud.end);
+      var remLen = fmt(Math.abs(bs.remaining)).length;
+      sizeCls = remLen >= 9 ? ' xlong' : (remLen >= 8 ? ' long' : '');
+      if (bs.remaining >= 0) amtHtml = '<b>' + fmt(bs.remaining) + '</b><i>원</i><em> 남음</em>';
+      else { amtHtml = '<b>' + fmt(-bs.remaining) + '</b><i>원</i><em> 초과</em>'; over = true; }
+      barW = Math.min(100, pct);
+      footL = fmt(bs.spent) + ' / ' + fmt(bs.amount);
+      footR = pct + '%';
     }
-    var R = 21.5, C = 2 * Math.PI * R, dash = C * ringPct, gap = C - dash;
-    var ringColor = over ? 'var(--bank-d)' : 'var(--accent-pastel-ink)';
-    return '<div class="tile budget-tile" data-tile="budget" role="button" tabindex="0" onclick="App.goto(\'budget\')" aria-label="예산 상세 보기">' +
-      '<div class="gauge"><svg viewBox="0 0 54 54" aria-hidden="true">' +
-      '<circle cx="27" cy="27" r="' + R + '" fill="none" stroke="var(--accent-track)" stroke-width="5.5"/>' +
-      (ringPct > 0 ? '<circle cx="27" cy="27" r="' + R + '" fill="none" stroke="' + ringColor + '" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="' + dash.toFixed(2) + ' ' + gap.toFixed(2) + '" transform="rotate(-90 27 27)"/>' : '') +
-      '</svg><div class="g-center">' + pct + '%</div></div>' +
-      '<div class="budget-info"><span class="budget-title">' + esc(title) + '</span>' +
-      '<span class="budget-period">' + esc(period) + '</span>' +
-      '<span class="budget-left' + (over ? ' over' : '') + '">' + left + '</span></div></div>';
+    return '<div class="tile budget-tile dm-sumcard' + (over ? ' over' : '') + '" data-tile="budget" role="button" tabindex="0" onclick="App.goto(\'budget\')" aria-label="예산 상세 보기">' +
+      '<div class="sc-top"><span class="sc-lbl">예산</span><span class="sc-date">' + esc(dateTxt) + '</span></div>' +
+      '<div class="sc-amt' + sizeCls + '">' + amtHtml + '</div>' +
+      '<div class="bar"><i style="width:' + barW + '%"></i></div>' +
+      '<div class="sc-foot"><span>' + footL + '</span><b>' + footR + '</b></div></div>';
   }
 
   /* 카드대금 상쇄 한 줄 문구 — 홈 타일·트위터 통계줄·미니홈피 칸에서 함께 쓴다 */
@@ -2799,57 +3269,59 @@ var App = (function () {
     return '더 낼 금액 ' + won(c.remain);
   }
 
-  /* 신용카드 사용액 타일 (홈 좌하단) — 총 사용액 + 카드대금 상쇄 후 금액 칩. 누르면 통계 */
+  /* 신용카드 카드 (Dime 홈) — 총 사용액 + 상쇄 후 금액. 누르면 통계 */
   function homeCreditTileHtml(s) {
     var c = CORE.cardBillSummary(db, st.ym, s);
     var numTxt = fmt(s.cardOut);
     var sizeCls = numTxt.length >= 12 ? ' xlong' : (numTxt.length >= 10 ? ' long' : '');
+    var p = CORE.ymParts(st.ym), lastD = CORE.daysInMonth(p.y, p.m);
     var chip = creditChipText(c);
-    return '<div class="tile credit-tile" data-tile="credit" role="button" tabindex="0" onclick="App.goto(\'stats\')"' +
+    var chipHtml = esc(chip).replace(/([\d,]+원)/, '<b>$1</b>');
+    return '<div class="tile credit-tile dm-sumcard" data-tile="credit" role="button" tabindex="0" onclick="App.goto(\'stats\')"' +
       ' aria-label="신용카드 통계 보기" title="카드대금 ' + won(c.paid) + ' · 더 낼 금액 ' + won(c.remain) + '">' +
-      '<div class="tile-head"><span class="tile-label">신용카드 사용액</span>' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5" width="18.4" height="14" rx="3.2"/><path d="M2.8 9.6h18.4"/><path d="M6.6 15.2h3.6"/></svg></div>' +
-      '<div class="credit-amt' + sizeCls + '"><span class="num">' + numTxt + '</span><span class="unit">원</span></div>' +
-      '<div class="credit-after">' + chip + '</div></div>';
+      '<div class="sc-top"><span class="sc-lbl">신용카드</span><span class="sc-date">1–' + lastD + '일</span></div>' +
+      '<div class="sc-amt' + sizeCls + '"><b>' + numTxt + '</b><i>원</i></div>' +
+      '<div class="credit-after">' + chipHtml + '</div></div>';
   }
 
-  /* 카드별 현황 타일 (홈 우하단) — 카드별 이번 달 사용액·컬러 점·미니 바. 누르면 통계 */
+  /* 카드별 현황 (Dime 홈) — 카드 고유 컬러 점 + 이름 + 사용액 가로 캡슐 칩. 누르면 통계 */
   function homeCardsTileHtml(s) {
     var rows = (db.cards || []).map(function (c) {
       return { name: c.name, color: c.color || 'var(--card-color)', v: s.byCard[c.id] || 0 };
     });
     var others = s.byCard['__none__'] || 0;
     if (others > 0) rows.push({ name: '기타 카드', color: 'var(--card-color)', v: others });
-    var max = Math.max.apply(null, rows.map(function (r) { return r.v; }).concat([1]));
-    var h = '<div class="tile cards-tile" data-tile="cards" role="button" tabindex="0" onclick="App.goto(\'stats\')" aria-label="카드별 현황 · 통계 보기">' +
-      '<div class="cards-head"><span class="cards-title">카드별 현황</span><span class="cards-note">' + Number(st.ym.slice(5)) + '월</span></div>';
+    var h = '<div class="tile cards-tile dm-chips" data-tile="cards" role="button" tabindex="0" onclick="App.goto(\'stats\')" aria-label="카드별 현황 · 통계 보기">';
     if (!rows.length) {
-      h += '<div class="cc-empty">등록된 카드가 없어요<br>설정에서 추가해 보세요</div>';
+      h += '<span class="dm-chip dm-chip-empty">등록된 카드 없음</span>';
     } else {
-      h += '<ul class="cards-list" style="list-style:none;margin:0">';
       rows.forEach(function (r) {
-        var pct = Math.round((r.v / max) * 100);
-        h += '<li class="cc-item"><div class="cc-row"><span class="cc-dot" style="background:' + r.color + '"></span>' +
-          '<span class="cc-name">' + esc(r.name) + '</span><span class="cc-amt">' + fmt(r.v) + '원</span></div>' +
-          '<div class="cc-bar"><i style="width:' + Math.max(r.v ? 6 : 0, pct) + '%;background:' + r.color + '"></i></div></li>';
+        var disp = String(r.name || '').replace(/\s*카드\s*$/, '') || r.name;
+        h += '<span class="dm-chip" title="' + esc(r.name) + '"><i style="background:' + r.color + '"></i><span class="cc-name">' + esc(disp) + '</span><b>' + fmt(r.v) + '</b></span>';
       });
-      h += '</ul>';
     }
     h += '</div>';
     return h;
   }
 
-  /* 오늘(선택일) 지출 카드 — M/D 오늘 지출 (건수·합계) + 내역 리스트 */
+  /* 오늘(선택일) 지출 — Dime: TODAY · MM.DD 헤더 + 구분선 없는 내역 리스트 */
   function todayCardHtml(s, date) {
     var items = s.entries.filter(function (e) { return e.date === date; });
     var expItems = items.filter(function (e) { return e.type !== 'income'; });
+    var incItems = items.filter(function (e) { return e.type === 'income'; });
     var expSum = expItems.reduce(function (a, e) { return a + e.amount; }, 0);
+    var incSum = incItems.reduce(function (a, e) { return a + e.amount; }, 0);
     var p = date.split('-').map(Number);
     var isToday = date === today();
-    var title = p[1] + '/' + p[2] + (isToday ? ' 오늘 지출' : ' 지출');
+    var mmdd = CORE.pad2(p[1]) + '.' + CORE.pad2(p[2]);
+    var title = isToday ? ('TODAY · ' + mmdd) : (mmdd + ' ' + dowOf(date) + '요일');
+    var sumHtml = '';
+    if (expSum > 0) sumHtml += '<span class="exp">-' + fmt(expSum) + '<i>원</i></span>';
+    if (incSum > 0) sumHtml += '<span class="inc">+' + fmt(incSum) + '<i>원</i></span>';
+    if (!sumHtml) sumHtml = '<span class="none">0<i>원</i></span>';
     var h = '<section class="today-tile" data-section="today">' +
       '<div class="today-head"><span class="today-title">' + title + '</span>' +
-      '<span class="today-sum"><span class="cnt">' + expItems.length + '건</span><span class="sep">·</span><strong>' + won(expSum) + '</strong></span></div>';
+      '<span class="today-sum">' + sumHtml + '</span></div>';
     if (!items.length) h += '<div class="sd-empty">이 날 기록이 없어요</div>';
     else {
       h += '<div class="items">';
@@ -2860,24 +3332,23 @@ var App = (function () {
     return h;
   }
 
-  /* 홈 화면 — layout5-mix-ac (헤더 · 사용 가능 잔액 · 2×2 벤토 · 오늘 지출) */
+  /* Dime 홈 헤더 — 전폭 고정 순백 헤더: 좌·우 원형 #f6f6f6 버튼 + 가운데 YYYY.MM ⌄ 캡슐 */
+  function dimeHeadHome() {
+    return '<header class="vhead home-head dm-head dm-head3">' +
+      '<button type="button" class="dm-round" onclick="App.step(-1)" aria-label="이전 달">' + DIME_ICON_LEFT + '</button>' +
+      '<button type="button" class="dm-pill" onclick="App.goto(\'calendar\')" aria-label="달력 보기">' + dimeYm(st.ym) + DIME_ICON_DOWN + '</button>' +
+      '<button type="button" class="dm-round" onclick="App.step(1)" aria-label="다음 달">' + DIME_ICON_RIGHT + '</button>' +
+      '</header>';
+  }
+
+  /* 홈 화면 — Dime: 헤더 · 사용 가능 잔액 히어로 · 요약 카드 2개(예산·신용카드) · 카드별 칩 · 오늘 내역 */
   function viewHome() {
     var s = CORE.monthFull(db, st.ym);
     var date = selectedDate();
-    var dp = date.split('-').map(Number);
-    var dow = dowOf(date);
-    var html = '<header class="vhead home-head">' +
-      '<div class="hh-left"><div class="eyebrow-row"><div class="eyebrow">' + monthTitle(st.ym) + '</div>' + skinChipHtml() + '</div>' +
-      '<h1>' + dp[1] + '월 ' + dp[2] + '일 ' + dow + '요일</h1></div>' +
-      '<div class="hh-right">' +
-      '<button type="button" class="icon-btn sm" onclick="App.step(-1)" aria-label="이전 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6 8.5 12l6 6"/></svg></button>' +
-      '<button type="button" class="icon-btn sm" onclick="App.step(1)" aria-label="다음 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button>' +
-      '<button type="button" class="today-pill" onclick="App.today()">오늘</button>' +
-      '</div></header>';
+    var html = dimeHeadHome();
     html += '<div class="wrap">';
     html += heroCardHtml(s);
-    html += '<section class="bento" aria-label="이번 달 요약">';
-    html += miniCalHtml(s);
+    html += '<section class="bento dm-sum" aria-label="이번 달 요약">';
     html += homeBudgetTileHtml();
     html += homeCreditTileHtml(s);
     html += homeCardsTileHtml(s);
@@ -3222,7 +3693,7 @@ var App = (function () {
     var html = '<header class="vhead cal-head">' +
       '<div class="month-nav">' +
       '<button type="button" class="nav-btn" onclick="App.step(-1)" aria-label="이전 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6 8.5 12l6 6"/></svg></button>' +
-      '<h1>' + monthTitle(st.ym) + '</h1>' +
+      '<h1>' + (skinOf() === 'dime' ? dimeYm(st.ym) : monthTitle(st.ym)) + '</h1>' +
       '<button type="button" class="nav-btn" onclick="App.step(1)" aria-label="다음 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button>' +
       '</div>' +
       '<div class="head-right">' +
@@ -3643,6 +4114,274 @@ var App = (function () {
       '<div class="ttl">예산</div></div>' +
       '<button class="ghost" onclick="App.openBudgetForm()">+ 새 기간</button></div>';
     h += '<div class="wrap">' + budgetBodyHtml(list, cur) + '</div>';
+    return h;
+  }
+
+  /* ================= 기본(Dime) 스킨: 통계 · 예산 ================= */
+  /* 통계 헤더 — 전폭 고정 순백 헤더 + 월(YYYY.MM) 캡슐 + 오늘 */
+  function dimeHeadMonth() {
+    return '<div class="vhead dm-head">' +
+      '<div class="mnav">' +
+      '<button onclick="App.step(-1)" aria-label="이전 달">' + DIME_ICON_LEFT + '</button>' +
+      '<div class="ym">' + dimeYm(st.ym) + '</div>' +
+      '<button onclick="App.step(1)" aria-label="다음 달">' + DIME_ICON_RIGHT + '</button>' +
+      '</div>' +
+      '<button class="ghost" onclick="App.today()">오늘</button>' +
+      '</div>';
+  }
+  /* 연간 통계 헤더 — 해 이동 + 올해 */
+  function dimeHeadYear(y) {
+    return '<div class="vhead dm-head">' +
+      '<div class="mnav">' +
+      '<button onclick="App.stepYear(-1)" aria-label="이전 해">' + DIME_ICON_LEFT + '</button>' +
+      '<div class="ym">' + y + '년</div>' +
+      '<button onclick="App.stepYear(1)" aria-label="다음 해">' + DIME_ICON_RIGHT + '</button>' +
+      '</div>' +
+      '<button class="ghost" onclick="App.thisYear()">올해</button>' +
+      '</div>';
+  }
+  /* 동그란 캡슐 막대 차트 — 비활성 #efefef · 가장 큰 값(활성) #1c1c1e. showVal 이면 활성 기둥 위에 금액을 적는다 */
+  function dimeColsHtml(cols, showVal) {
+    var max = Math.max.apply(null, cols.map(function (c) { return c.v; }).concat([1]));
+    var maxIdx = -1, mv = 0;
+    cols.forEach(function (c, i) { if (c.v > mv) { mv = c.v; maxIdx = i; } });
+    var h = '<div class="dchart' + (cols.length > 6 ? ' dchart-12' : '') + '">';
+    cols.forEach(function (c, i) {
+      var active = i === maxIdx;
+      var hh = Math.round(52 * (c.v / max));
+      if (c.v > 0) hh = Math.max(8, hh); else hh = 6;
+      h += '<div class="col' + (active ? ' active' : '') + '">' +
+        '<span class="cval">' + (active && showVal !== false ? fmt(c.v) : '') + '</span>' +
+        '<i class="cbar" style="height:' + hh + 'px"></i>' +
+        '<span class="clab">' + c.label + '</span></div>';
+    });
+    h += '</div>';
+    return h;
+  }
+  /* 이번 달을 7일 단위 주(1주~5주)로 묶어 지출 합계 */
+  function dimeWeekBuckets(s) {
+    var p = CORE.ymParts(st.ym), dim = CORE.daysInMonth(p.y, p.m);
+    var out = [];
+    for (var start = 1; start <= dim; start += 7) {
+      var end = Math.min(dim, start + 6);
+      var v = 0;
+      (s.consume ? s.consume.entries : []).forEach(function (e) {
+        var d = Number(String(e.date).slice(8, 10));
+        if (d >= start && d <= end) v += e.amount;
+      });
+      out.push({ label: Math.ceil(start / 7) + '주', v: v });
+    }
+    return out;
+  }
+  function viewStatsDime() {
+    return st.statTab === 'year' ? viewStatsYearDime() : viewStatsMonthDime();
+  }
+  function viewStatsMonthDime() {
+    var s = CORE.monthFull(db, st.ym);
+    var cs = s.consume || { expense: s.expense, cashOut: s.cashOut, cardOut: s.cardOut, entries: s.expenseEntries || [] };
+    var total = cs.expense;
+    var byCat = {};
+    cs.entries.forEach(function (e) {
+      var k = e.catId || '__none__';
+      (byCat[k] = byCat[k] || []).push(e);
+    });
+    var rows = Object.keys(byCat).map(function (k) {
+      var items = byCat[k];
+      return { id: k, v: items.reduce(function (a, e) { return a + e.amount; }, 0), n: items.length, items: items };
+    }).sort(function (a, b) { return b.v - a.v || (a.id < b.id ? -1 : 1); });
+
+    var p = CORE.ymParts(st.ym);
+    var lastD = CORE.daysInMonth(p.y, p.m);
+    var h = dimeHeadMonth();
+    h += '<div class="wrap">';
+    h += statTabsHtml();
+    h += '<div class="stsum dm-hero-card">' +
+      '<div class="hctop"><span class="lbl">총 지출</span><span class="hc-date">' + p.m + '.1–' + p.m + '.' + lastD + ' 기준</span></div>' +
+      '<div class="big">' + fmt(total) + '<small>원</small></div>' +
+      dimeColsHtml(dimeWeekBuckets(s), true) +
+      '<div class="r3">' +
+      '  <div><span>수입</span><b class="inc">' + fmt(s.income) + '</b></div>' +
+      '  <div><span>통장 지출</span><b class="ex">' + fmt(cs.cashOut) + '</b></div>' +
+      '  <div><span>카드 지출</span><b class="vio">' + fmt(cs.cardOut) + '</b></div>' +
+      '</div>' +
+      ((s.excludedBill || s.excludedSaving) ? '<div class="hint" style="margin-top:8px">' + excludeNote(s, '소비 집계') + '</div>' : '') +
+      '</div>';
+
+    if (!total || !rows.length) {
+      h += '<div class="empty dm-empty">이 달 지출 기록이 없어요</div></div>';
+      return h;
+    }
+
+    /* 카테고리 분할 스택 바(흰 틈) + 3열 범례 */
+    var top = rows.slice(0, 5);
+    var restV = 0;
+    rows.slice(5).forEach(function (r) { restV += r.v; });
+    var stack = '', legend = '';
+    top.forEach(function (r) {
+      var col = catColor('expense', r.id);
+      stack += '<i style="flex:' + r.v + ';background:' + col + '"></i>';
+      legend += '<li><i style="background:' + col + '"></i><span>' + esc(r.id === '__none__' ? '미분류' : catName('expense', r.id)) + '</span><b>' + pctText(r.v, total) + '</b></li>';
+    });
+    if (restV > 0) {
+      stack += '<i style="flex:' + restV + ';background:#c9c9cc"></i>';
+      legend += '<li><i style="background:#c9c9cc"></i><span>그 외 ' + (rows.length - top.length) + '개</span><b>' + pctText(restV, total) + '</b></li>';
+    }
+    h += '<section class="dm-split">' +
+      '<div class="split-head"><span class="t">카테고리별 지출</span><span class="r">' + rows.length + '개 카테고리</span></div>' +
+      '<div class="stack">' + stack + '</div>' +
+      '<ul class="legend">' + legend + '</ul></section>';
+
+    /* 카테고리별 지출 그룹 (#fbfbfb · 파스텔 이모지 타일 · 미니 바) — 누르면 세부 내역 펼침 */
+    h += '<div class="sect-h"><b>카테고리 내역</b><span class="l">' + rows.length + '개 · ' + cs.entries.length + '건</span></div>';
+    h += '<div class="stcard dm-group">';
+    rows.forEach(function (r) {
+      var col = catColor('expense', r.id);
+      var pctN = total ? r.v / total * 100 : 0;
+      var open = st.statCat === r.id;
+      var nm = r.id === '__none__' ? '미분류' : catName('expense', r.id);
+      h += '<button class="strow ' + (open ? 'open' : '') + '" onclick="App.toggleStatCat(\'' + r.id + '\')">' +
+        '<span class="ic" style="background:' + dimeTileBg('expense', r.id) + '">' + catEmoji('expense', r.id) + '</span>' +
+        '<span class="mid"><span class="l1"><span class="nm">' + esc(nm) + '</span>' +
+        '<span class="amt">' + fmt(r.v) + '</span><span class="pc">' + pctText(r.v, total) + '</span></span>' +
+        '<span class="sbar"><i style="width:' + Math.max(2, Math.round(pctN)) + '%;background:' + col + '"></i></span>' +
+        '<span class="cnt">' + r.n + '건' + (open ? ' · 접기' : '') + '</span></span></button>';
+      if (open) {
+        h += '<div class="std">';
+        r.items.slice().sort(function (a, b) {
+          return a.date < b.date ? 1 : a.date > b.date ? -1 : b.amount - a.amount;
+        }).forEach(function (e) { h += entryItemHtml(e); });
+        h += '</div>';
+      }
+    });
+    h += '</div>';
+    h += '<div class="st-note">카테고리를 누르면 그 달 세부 내역이 펼쳐져요</div>';
+    h += '<div style="height:10px"></div></div>';
+    return h;
+  }
+  function viewStatsYearDime() {
+    var y = Math.round(Number(st.statYear) || Number((st.ym || CORE.ymOf(today())).slice(0, 4)));
+    var basis = instBasis();
+    var ys = CORE.yearSummary(db, y, basis);
+    var thisYm = CORE.ymOf(today());
+    var max = ys.max || 1;
+
+    var h = dimeHeadYear(y);
+    h += '<div class="wrap">';
+    h += statTabsHtml();
+    h += '<div class="ycard dm-hero-card">' +
+      '<div class="hctop"><span class="lbl">' + y + '년 연간 지출 · ' + (basis === 'principal' ? '원금 기준' : '할부 월납 기준') + '</span></div>' +
+      '<div class="big">' + fmt(ys.total) + '<small>원</small></div>' +
+      dimeColsHtml(ys.rows.map(function (r) { return { label: r.month + '월', v: r.expense }; }), false) +
+      '<div class="r3">' +
+      '  <div><span>월평균</span><b>' + fmt(ys.average) + '</b></div>' +
+      '  <div><span>가장 큰 달</span><b>' + (ys.topMonth ? ys.topMonth + '월 · ' + fmt(ys.max) : '-') + '</b></div>' +
+      '  <div><span>지출 있는 달</span><b>' + ys.spentMonths + '개월</b></div>' +
+      '</div>' +
+      '<div class="ytgrow"><span class="k">할부 계산</span>' + basisToggleHtml(basis) + '</div>' +
+      '<div class="ythint">' + (basis === 'principal'
+        ? '할부 원금 전액을 결제한 달에 넣었어요'
+        : '할부는 그 달 회차 금액(1개월치)만 넣었어요') + '</div>' +
+      '</div>';
+
+    h += '<div class="sect-h"><b>월별 지출</b><span class="l">1월 ~ 12월 · ' + (basis === 'principal' ? '원금 기준' : '할부 월납 기준') + '</span></div>';
+    h += '<div class="stcard dm-group dm-ylist">';
+    ys.rows.forEach(function (r) {
+      var p = max ? Math.round(r.expense / max * 100) : 0;
+      var now = thisYm === r.ym;
+      h += '<button class="yrow' + (now ? ' now' : '') + '" onclick="App.pickStatMonth(\'' + r.ym + '\')">' +
+        '<span class="mm">' + r.month + '월</span>' +
+        '<span class="ybar"><i style="width:' + (r.expense ? Math.max(3, p) : 0) + '%"></i></span>' +
+        '<span class="amt' + (r.expense ? '' : ' zero') + '">' + fmt(r.expense) + '</span></button>';
+    });
+    h += '</div>';
+    h += '<div class="st-note">달을 누르면 그 달 통계로 넘어가요</div>';
+    h += '<div style="height:10px"></div></div>';
+    return h;
+  }
+
+  /* Dime 예산 화면 — #fbfbfb 히어로 카드 + 기간 칩 + 이 기간 지출 그룹 + 전체 기간 목록 */
+  function budgetBodyDime(list, cur) {
+    if (!cur) {
+      return '<div class="dm-group dm-empty-card">' +
+        '<div class="t">아직 예산 기간이 없어요</div>' +
+        '<button class="btn" onclick="App.openBudgetForm()">예산 기간 만들기</button></div>';
+    }
+    var bs = CORE.budgetStats(db, cur, today(), 'all');
+    var pct = Math.min(100, Math.round(bs.ratio * 100));
+    var barCls = bs.ratio >= 1 ? 'over' : bs.ratio >= 0.8 ? 'warn' : '';
+    var phaseTxt = bs.phase === 'upcoming' ? '아직 시작 전' : bs.phase === 'ended' ? '기간 종료' : '진행 중';
+    var h = '<div class="bbig dm-hero-card">' +
+      '<div class="hctop"><span class="lbl">' + esc(cur.label || '예산') + '</span>' +
+      '<button class="ghost" onclick="App.openBudgetForm(\'' + cur.id + '\')">수정</button></div>' +
+      '<div class="per">' + cur.start + ' ~ ' + cur.end + ' · ' + bs.totalDays + '일 · ' + phaseTxt + '</div>' +
+      '<div class="rem' + (bs.remaining < 0 ? ' ex' : '') + '">' + fmt(bs.remaining) + '<small>원 남음</small></div>' +
+      '<div class="sub2">총 예산 ' + won(bs.amount) + ' · 순수 소비 기준 지출 ' + won(bs.spent) +
+      (bs.scheduled ? ' <span style="color:#a6a6a6">(예정 ' + won(bs.scheduled) + ' 포함)</span>' : '') + '</div>' +
+      (bs.excluded ? '<div class="hint" style="margin-top:4px">' + excludeNote(bs, '예산 사용액') + '</div>' : '') +
+      '<div class="bar"><i class="' + barCls + '" style="width:' + pct + '%"></i></div>' +
+      '<div class="barfoot"><span>' + pct + '% 사용</span><span>' + (bs.phase === 'ended' ? '기간이 끝났어요' : '남은 ' + bs.daysLeft + '일') + '</span></div>' +
+      '<div class="grid2">' +
+      '<div class="kbox"><div class="k">통장 지출 (계좌·체크)</div><div class="v ex">' + won(bs.spentCash) + '</div></div>' +
+      '<div class="kbox"><div class="k">신용카드 사용액 (다음 달 대금)</div><div class="v vio">' + won(bs.spentCard) + '</div></div>' +
+      '</div>' +
+      '<div class="daily"><span class="k">남은 기간 하루 권장 지출</span><b>' + won(bs.daily) + '</b></div>' +
+      '</div>';
+
+    /* 기간 전환 칩 */
+    h += '<div class="chips">';
+    list.forEach(function (b) {
+      var active = b.id === cur.id;
+      h += '<button class="chip ' + (active ? 'on' : '') + '" onclick="App.pickBudget(\'' + b.id + '\')">' + esc(b.label || shortDate(b.start)) + '</button>';
+    });
+    h += '</div>';
+
+    /* 이 기간 지출 — 분할 스택 바 + 파스텔 이모지 타일 미니 바 그룹 */
+    var byCat = {};
+    bs.entries.forEach(function (e) { byCat[e.catId] = (byCat[e.catId] || 0) + e.amount; });
+    var allRows = Object.keys(byCat).map(function (k) { return { id: k, v: byCat[k] }; })
+      .sort(function (a, b) { return b.v - a.v; });
+    var catRows = allRows.slice(0, 5);
+    if (catRows.length) {
+      var restV = 0;
+      allRows.slice(5).forEach(function (r) { restV += r.v; });
+      h += '<div class="sect-h"><b>이 기간 지출</b><span class="l">순수 소비 기준 · ' + won(bs.spent) + '</span></div>';
+      h += '<div class="dm-group dm-top"><div class="stack">';
+      catRows.forEach(function (r) { h += '<i style="flex:' + r.v + ';background:' + catColor('expense', r.id) + '"></i>'; });
+      if (restV > 0) h += '<i style="flex:' + restV + ';background:#c9c9cc"></i>';
+      h += '</div>';
+      catRows.forEach(function (r) {
+        var share = bs.spent ? (r.v / bs.spent * 100) : 0;
+        var sp = Math.round(share);
+        var over = false;
+        h += '<div class="dm-catrow"><span class="ic" style="background:' + dimeTileBg('expense', r.id) + '">' + catEmoji('expense', r.id) + '</span>' +
+          '<div class="dm-cmain"><div class="dm-c1"><span class="nm">' + esc(catName('expense', r.id)) + '</span>' +
+          '<span class="amt"><b>' + fmt(r.v) + '</b>원</span></div>' +
+          '<div class="dm-c2"><div class="sbar"><i style="width:' + Math.max(2, sp) + '%;background:' + catColor('expense', r.id) + '"></i></div><span class="pc">' + sp + '%</span></div></div></div>';
+      });
+      h += '</div>';
+    }
+
+    /* 전체 예산 기간 */
+    h += '<div class="sect-h"><b>전체 예산 기간</b><span class="l">' + list.length + '개</span></div>';
+    h += '<div class="slist dm-group">';
+    list.forEach(function (b) {
+      var s2 = CORE.budgetStats(db, b, today(), 'all');
+      h += '<div class="srow"><div class="txt"><div class="t1">' + esc(b.label || '예산') + '</div>' +
+        '<div class="t2">' + shortDate(b.start) + ' ~ ' + shortDate(b.end) + ' · 남은 ' + won(s2.remaining) + '</div></div>' +
+        '<button class="act" onclick="App.openBudgetForm(\'' + b.id + '\')">수정</button>' +
+        '<button class="act d" onclick="App.deleteBudget(\'' + b.id + '\')">삭제</button></div>';
+    });
+    h += '</div>';
+    return h;
+  }
+  function viewBudgetDime() {
+    var list = (db.budgets || []).slice().sort(function (a, b) { return a.start < b.start ? 1 : -1; });
+    var cur = budgetCurrent(list);
+    var h = '<div class="vhead budget-head"><div class="bh-left">' +
+      '<button type="button" class="backbtn" onclick="App.goto(\'home\')" aria-label="홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6 8.5 12l6 6"/></svg>홈</button>' +
+      '<div class="ttl">예산</div></div>' +
+      '<button class="ghost" onclick="App.openBudgetForm()">+ 새 기간</button></div>';
+    h += '<div class="wrap">' + budgetBodyDime(list, cur) + '</div>';
     return h;
   }
 
@@ -5431,7 +6170,7 @@ var App = (function () {
     }
     render();
     /* 스킨 폰트는 비동기로 — 지연돼도·막혀도 시스템 폰트로 바로 보인다 */
-    if (skinOf() !== 'bento') setTimeout(loadSkinFonts, 0);
+    setTimeout(loadSkinFonts, 0);
     /* 웹폰트가 늦게 받아져도 고정 헤더 높이만큼 본문 여백을 다시 맞춘다 */
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { syncHdrPad(); });
     if (hash === 'input') { api.goto('home'); openInput(); }
