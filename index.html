@@ -5753,7 +5753,7 @@ var App = (function () {
         '</div>' +
         '<input type="hidden" id="sub-emoji-cur" value="' + esc(em) + '"></div>';
       h += '<div class="field"><div class="lb">시작 월</div><div class="line"><input type="month" id="sub-start" value="' + (s ? String(s.startMonth || '').slice(0, 7) : CORE.ymOf(today())) + '"></div></div>';
-      h += '<div class="field"><div class="lb">종료 월 (해지하면 비워 두세요)</div><div class="line"><input type="month" id="sub-end" value="' + (s && s.endMonth ? String(s.endMonth).slice(0, 7) : '') + '"></div></div>';
+      h += '<div class="field"><div class="lb">종료 월</div><div class="line"><input type="month" id="sub-end" value="' + (s && s.endMonth ? String(s.endMonth).slice(0, 7) : '') + '"></div></div>';
       h += '</div><div class="sh-foot">' +
         (s ? '<div class="btnrow"><button class="btn danger" onclick="App.deleteSub(\'' + s.id + '\')">삭제</button><button class="btn" onclick="App.saveSub(\'' + s.id + '\')">저장</button></div>'
           : '<button class="btn" onclick="App.saveSub()">추가하기</button>') + '</div></div>';
