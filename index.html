@@ -431,9 +431,11 @@ button{cursor:pointer}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#666E78;font-size:11.5px;font-weight:700;padding:7px 11px;border-radius:999px}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-on)}
-.daily{background:var(--accent-soft);border-radius:14px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.daily .k{font-size:11.5px;font-weight:700;color:var(--accent-ink)}
-.daily b{font-size:17px;font-weight:800;letter-spacing:-.4px;color:var(--accent-ink)}
+/* 예산 — 구독·할부 제외 토글 줄 */
+.budget-excl-row{display:flex;align-items:center;padding:12px 14px 0}
+.budget-excl-row .sub-toggle{height:30px;padding:0 5px 0 12px;font-size:12px;font-weight:700;gap:7px}
+.budget-excl-row .hswitch{width:24px;height:14px}
+.budget-excl-row .sub-toggle.on .hswitch::after{left:12px}
 
 /* ---------- 모달 ---------- */
 .modal{position:fixed;inset:0;z-index:100;display:flex;overscroll-behavior:contain}
@@ -907,7 +909,7 @@ body.skin-twitter .refreshhint{padding:0 16px 13px}
 body.skin-twitter .item .ic, body.skin-twitter .strow .ic, body.skin-twitter .irow .iic, body.skin-twitter .srow .sic{background:#F7F9F9}
 body.skin-twitter .bbig .lbl{color:#1D9BF0}
 body.skin-twitter .kbox, body.skin-twitter .tprev, body.skin-twitter .x-cards-sum{background:#F7F9F9;border-radius:10px}
-body.skin-twitter .daily{background:#E8F5FE;border-radius:10px}
+body.skin-twitter .budget-excl-row{padding:12px 16px 0}
 body.skin-twitter .bar{background:#EFF3F4;border-radius:999px}
 
 /* 트위터(X) 작성 창(Compose) — 트위터 스킨의 내역 추가·수정 모달 */
@@ -1349,9 +1351,8 @@ body.skin-dime .bbig .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;m
 body.skin-dime .kbox{background:#ffffff;border-radius:16px;padding:11px 12px}
 body.skin-dime .kbox .k{font-size:10.5px;color:#a6a6a6;font-weight:500;margin-bottom:4px;line-height:1.3}
 body.skin-dime .kbox .v{font-size:14px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-body.skin-dime .bbig .daily{background:#ffffff;border-radius:16px;padding:12px 13px;display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-body.skin-dime .bbig .daily .k{font-size:11.5px;font-weight:500;color:#6b6b6b}
-body.skin-dime .bbig .daily b{font-size:17px;font-weight:700;letter-spacing:-.02em;color:#010101;font-variant-numeric:tabular-nums}
+body.skin-dime .budget-excl-row{padding:14px 0 0}
+body.skin-dime .budget-excl-row .sub-toggle{height:32px;padding:0 14px;font-size:12.5px;gap:6px}
 body.skin-dime .chips{display:flex;gap:7px;overflow-x:auto;padding:14px 0 2px;margin:0;scrollbar-width:none}
 body.skin-dime .chip{flex:0 0 auto;border:0;background:#f6f6f6;color:#6b6b6b;font-size:12px;font-weight:600;padding:8px 13px;border-radius:999px;letter-spacing:-.005em}
 body.skin-dime .chip.on{background:var(--accent);color:#ffffff;font-weight:700}
@@ -1844,6 +1845,23 @@ var CORE = (function () {
       globalOn: globalOn, nextYm: ymAdd(ym, 1) };
   }
 
+  /* 정기 지출이 처음 만들어지는 날짜 — startDate가 있으면 그 날, 없으면 시작 월의 결제일.
+     시작 정보가 전혀 없는 옛 구독은 null (기존 확정비로 안전하게 취급). */
+  function subStartDate(sub) {
+    if (!sub) return null;
+    var sd = sub.startDate;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(sd || ''))) return String(sd);
+    var sm = sub.startMonth ? String(sub.startMonth).slice(0, 7) : '';
+    if (!isYm(sm)) return null;
+    var p = ymParts(sm);
+    return ymd(p.y, p.m, subDayIn(sub, p.y, p.m));
+  }
+  function txById(db, id) {
+    var list = (db && db.transactions) || [];
+    for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === id) return list[i];
+    return null;
+  }
+
   /* ---- 한 달(1일~말일) 항목 전개 ---- */
   function entriesForMonth(db, ym, basis) {
     var p = ymParts(ym);
@@ -1874,7 +1892,7 @@ var CORE = (function () {
         date: ymd(y, m, d), type: tx.type || 'expense', amount: amount,
         catId: tx.catId || null, method: tx.method || 'account', cardId: tx.cardId || null, cardBill: tx.cardBill === true,
         memo: tx.memo || '', kind: n > 1 ? 'installment' : 'tx',
-        txId: tx.id, seq: seqFrom, seqTo: settleHere ? n : seqFrom, months: n,
+        txId: tx.id, startDate: tx.date, seq: seqFrom, seqTo: settleHere ? n : seqFrom, months: n,
         settled: settleHere, totalAmount: Math.round(Number(tx.amount) || 0)
       });
     });
@@ -1887,6 +1905,7 @@ var CORE = (function () {
         date: ymd(y, m, subDayIn(sub, y, m)), type: sub.type || 'expense', amount: amt,
         catId: sub.catId || null, method: sub.method || 'account', cardId: sub.cardId || null, cardBill: sub.cardBill === true,
         memo: sub.memo || '', kind: 'fixed', subId: sub.id, name: sub.name || '정기 지출',
+        startDate: subStartDate(sub),
         emoji: sub.emoji || '', seq: 0, months: 1
       });
     });
@@ -2061,13 +2080,53 @@ var CORE = (function () {
   function isCardBillCat(db, catId) { return catExcludeKind(catOf(db, catId)) === 'cardbill'; }
   function isSavingCat(db, catId) { return catExcludeKind(catOf(db, catId)) === 'saving'; }
 
+  /* ---- 예산 '구독·할부 제외' 토글 (settings.budgetExcludeFixed) ----
+     undefined·미설정도 켜짐(true)으로 본다 — 기존 사용자도 새로고침하면 바로 적용된다.
+     켜면 예산 기간 시작일(budget.start) 전부터 이미 있던 정기 지출(구독·고정비, 통장·카드 모두)과
+     기존 할부 월납(중도완납 포함)만 예산에서 뺀다. 기간 중 새로 시작한 구독·할부는 포함.
+     끄면 기존처럼 카드대금·저축만 빼고 구독·할부 월납을 모두 포함한다. */
+  function budgetExcludeFixedOn(db) {
+    var st = (db && db.settings) || {};
+    return st.budgetExcludeFixed !== false;
+  }
+  /* 정기 지출(구독)로 생성된 지출 건 */
+  function isFixedEntry(e) {
+    return !!e && e.type === 'expense' && (e.kind === 'fixed' || !!e.subId);
+  }
+  /* 할부 월납 건 (회차 진행·중도완납 몰아내기 포함) */
+  function isInstallmentEntry(e) {
+    return !!e && e.type === 'expense' && e.kind === 'installment';
+  }
+  /* 토글 ON일 때 예산에서 뺄 '기존' 구독인지 — 구독 시작일이 예산 기간 시작일(budgetStart)보다 앞서야 기존
+     (시작 정보가 없거나 구독 원본을 못 찾으면 기존 확정비로 안전하게 본다) */
+  function isExistingFixedEntry(db, e, budgetStart) {
+    if (!isFixedEntry(e)) return false;
+    var sd = e.startDate || null;
+    if (!sd && e.subId) {
+      var subs = (db && db.subscriptions) || [];
+      for (var i = 0; i < subs.length; i++) if (subs[i] && subs[i].id === e.subId) { sd = subStartDate(subs[i]); break; }
+    }
+    return !sd || sd < budgetStart;
+  }
+  /* 토글 ON일 때 예산에서 뺄 '기존' 할부인지 — 할부 원거래(1회차) 날짜가 예산 기간 시작일보다 앞서야 기존
+     기간 중(>= budgetStart)에 새로 시작한 할부는 포함한다 */
+  function isExistingInstallmentEntry(db, e, budgetStart) {
+    if (!isInstallmentEntry(e)) return false;
+    var sd = e.startDate || null;
+    if (!sd && e.txId) { var tx = txById(db, e.txId); sd = tx ? tx.date : null; }
+    return !sd || sd < budgetStart;
+  }
+
   /* ---- 예산 기간 계산 ----
      basis: 'cash' = 통장 지출(계좌·체크) / 'all' = 카드 사용까지 포함한 전체 소비
-     두 기준 모두 카드대금·저축은 사용액에서 제외한다. */
-  function sumExpenseInRange(db, start, end, basis) {
+     두 기준 모두 카드대금·저축은 사용액에서 제외한다.
+     excludeFixed를 생략하면 settings.budgetExcludeFixed 기준(미설정 = 켜짐)으로
+     예산 기간 시작 전부터 있던 정기 구독·할부 월납도 뺀다. */
+  function sumExpenseInRange(db, start, end, basis, excludeFixed) {
     var cashOnly = basis === 'cash';
-    var total = 0, cash = 0, card = 0, bill = 0, save = 0;
-    var list = [], bills = [], savings = [];
+    var exclFixed = excludeFixed === undefined ? budgetExcludeFixedOn(db) : !!excludeFixed;
+    var total = 0, cash = 0, card = 0, bill = 0, save = 0, fixed = 0, inst = 0;
+    var list = [], bills = [], savings = [], fixeds = [], insts = [];
     var cur = ymOf(start), endYm = ymOf(end), guard = 0;
     while (cmpYm(cur, endYm) <= 0 && guard++ < 600) {
       entriesForMonth(db, cur).forEach(function (e) {
@@ -2075,6 +2134,11 @@ var CORE = (function () {
         var kind = excludeKind(db, e);
         if (kind === 'cardbill') { bill += e.amount; bills.push(e); return; }   /* 카드대금은 예산에서 제외 */
         if (kind === 'saving') { save += e.amount; savings.push(e); return; }    /* 저축은 예산에서 제외 */
+        if (exclFixed) {
+          /* 기존 구독·기존 할부(예산 기간 시작 전부터 있던 것)만 제외. 기간 중 새로 시작한 건 포함. */
+          if (isExistingFixedEntry(db, e, start)) { fixed += e.amount; fixeds.push(e); return; }
+          if (isExistingInstallmentEntry(db, e, start)) { inst += e.amount; insts.push(e); return; }
+        }
         var isCard = e.method === 'credit';
         if (isCard) card += e.amount; else cash += e.amount;
         if (cashOnly && isCard) return;
@@ -2085,13 +2149,18 @@ var CORE = (function () {
     }
     return {
       total: total, cashTotal: cash, cardTotal: card,
-      billTotal: bill, saveTotal: save, excludedTotal: bill + save,
-      entries: list, cardBillEntries: bills, savingEntries: savings
+      billTotal: bill, saveTotal: save,
+      fixedTotal: fixed, installmentTotal: inst,
+      excludedTotal: bill + save + fixed + inst,
+      excludedBaseTotal: bill + save,
+      excludeFixed: exclFixed,
+      entries: list, cardBillEntries: bills, savingEntries: savings,
+      fixedEntries: fixeds, installmentEntries: insts
     };
   }
 
-  function budgetStats(db, budget, today, basis) {
-    var spentInfo = sumExpenseInRange(db, budget.start, budget.end, basis);
+  function budgetStats(db, budget, today, basis, excludeFixed) {
+    var spentInfo = sumExpenseInRange(db, budget.start, budget.end, basis, excludeFixed);
     var amount = Math.round(Number(budget.amount) || 0);
     var spent = spentInfo.total;
     var scheduled = spentInfo.entries.filter(function (e) { return e.date > today; })
@@ -2112,7 +2181,10 @@ var CORE = (function () {
       spent: spent, amount: amount, remaining: remaining,
       spentCash: spentInfo.cashTotal, spentCard: spentInfo.cardTotal,
       excluded: spentInfo.excludedTotal, excludedBill: spentInfo.billTotal, excludedSaving: spentInfo.saveTotal,
+      excludedSub: spentInfo.fixedTotal, excludedInstallment: spentInfo.installmentTotal,
+      excludedBase: spentInfo.excludedBaseTotal, excludeFixed: spentInfo.excludeFixed,
       cardBillEntries: spentInfo.cardBillEntries, savingEntries: spentInfo.savingEntries,
+      fixedEntries: spentInfo.fixedEntries, installmentEntries: spentInfo.installmentEntries,
       basis: basis === 'cash' ? 'cash' : 'all',
       scheduled: scheduled, spentActual: spent - scheduled,
       daysLeft: daysLeft, daily: daily, phase: phase,
@@ -2352,6 +2424,8 @@ var CORE = (function () {
     entriesForMonth: entriesForMonth, monthSummary: monthSummary, carryInFor: carryInFor,
     principalAmountInMonth: principalAmountInMonth, entryAmountBasis: entryAmountBasis, yearSummary: yearSummary,
     monthFull: monthFull, sumExpenseInRange: sumExpenseInRange, budgetStats: budgetStats,
+    budgetExcludeFixedOn: budgetExcludeFixedOn, isFixedEntry: isFixedEntry, isInstallmentEntry: isInstallmentEntry,
+    subStartDate: subStartDate, isExistingFixedEntry: isExistingFixedEntry, isExistingInstallmentEntry: isExistingInstallmentEntry,
     cardBillSummary: cardBillSummary,
     isCardBillCat: isCardBillCat, isSavingCat: isSavingCat, isCardBill: isCardBill, isSaving: isSaving,
     isBudgetExcluded: isBudgetExcluded, excludeKind: excludeKind, calcEval: calcEval,
@@ -2569,6 +2643,8 @@ var App = (function () {
     if (d.settings.subReserve === undefined) d.settings.subReserve = true;
     /* 연간 통계 할부 계산 방식 — 아는 값만 남기고, 없으면 기본(월납) */
     if (d.settings.instBasis !== 'principal' && d.settings.instBasis !== 'monthly') delete d.settings.instBasis;
+    /* 예산 구독·할부 제외 토글 — boolean만 남기고, 없으면 기본 켜짐(undefined = true) */
+    if (typeof d.settings.budgetExcludeFixed !== 'boolean') delete d.settings.budgetExcludeFixed;
     /* 화면 스킨 — 'dime' | 'twitter'. 예전 기본값 'bento'나 없어진 스킨·알 수 없는 값은 모두 기본(Dime)으로 */
     if (d.settings.skin === 'bento' || SKINS.indexOf(d.settings.skin) < 0) d.settings.skin = 'dime';
     /* 달별 수동 선택 — true/false 값만 남긴다 */
@@ -3779,8 +3855,30 @@ var App = (function () {
     var parts = [];
     if (bs.excludedBill) parts.push('카드대금 ' + won(bs.excludedBill));
     if (bs.excludedSaving) parts.push('저축 ' + won(bs.excludedSaving));
+    if (bs.excludedSub) parts.push('구독 ' + won(bs.excludedSub));
+    if (bs.excludedInstallment) parts.push('할부 ' + won(bs.excludedInstallment));
     if (!parts.length) return '';
     return parts.join(' · ') + '은 ' + (where || '예산 사용액') + '에서 제외했어요';
+  }
+  /* 예산 '구독·할부 제외' 토글 — 켜면 월 정기 구독(통장·카드)·할부 월납을 예산에서 뺀다 */
+  function budgetExcludeToggleHtml() {
+    var on = CORE.budgetExcludeFixedOn(db);
+    return '<div class="budget-excl-row">' +
+      '<button type="button" class="sub-toggle budget-excl-toggle' + (on ? ' on' : '') + '" data-budget-excl="' + (on ? 'on' : 'off') + '"' +
+      ' onclick="App.toggleBudgetExcludeFixed()" aria-pressed="' + (on ? 'true' : 'false') + '"' +
+      ' aria-label="구독·할부 제외 ' + (on ? '켜짐. 누르면 구독·할부를 포함합니다' : '꺼짐. 누르면 구독·할부를 뺍니다') + '">' +
+      '<span>구독·할부 제외 ' + (on ? 'ON' : 'OFF') + '</span><span class="hswitch"></span></button></div>';
+  }
+  /* 이 기간 지출 — 카테고리별 금액. 상위 5개 + 남은 카테고리는 '그 외 N개' 한 줄로 묶어
+     화면에 뜨는 금액의 합계가 예산 사용액(bs.spent)과 정확히 같아지게 한다. */
+  function budgetCatRows(bs) {
+    var byCat = {};
+    bs.entries.forEach(function (e) { byCat[e.catId] = (byCat[e.catId] || 0) + e.amount; });
+    var all = Object.keys(byCat).map(function (k) { return { id: k, v: byCat[k] }; })
+      .sort(function (a, b) { return b.v - a.v; });
+    var top = all.slice(0, 5), restV = 0;
+    all.slice(5).forEach(function (r) { restV += r.v; });
+    return { all: all, top: top, restV: restV, restN: Math.max(0, all.length - 5) };
   }
   /* 현재 보고 있는 예산 기간 — st.budgetId → 오늘 포함 기간 → 가장 최근 기간 */
   function budgetCurrent(list) {
@@ -3797,7 +3895,6 @@ var App = (function () {
     }
 
     var basis = 'all';                             /* 예산은 항상 전체 소비(카드 포함) 기준 */
-    var basisName = '순수 소비 기준';              /* 카드대금·저축 제외 */
     var bs = CORE.budgetStats(db, cur, today(), basis);
     var pct = Math.min(100, Math.round(bs.ratio * 100));
     var barCls = bs.ratio >= 1 ? 'over' : bs.ratio >= 0.8 ? 'warn' : '';
@@ -3809,8 +3906,6 @@ var App = (function () {
       '<div class="per">' + cur.start + ' ~ ' + cur.end + ' · ' + bs.totalDays + '일 · ' + phaseTxt + '</div></div>' +
       '<button class="ghost" onclick="App.openBudgetForm(\'' + cur.id + '\')">수정</button></div>' +
       '<div class="rem ' + (bs.remaining < 0 ? 'ex' : '') + '">' + fmt(bs.remaining) + '<small>원 남음</small></div>' +
-      '<div class="sub2">총 예산 ' + won(bs.amount) + ' · ' + basisName + ' 지출 ' + won(bs.spent) +
-      (bs.scheduled ? ' <span style="color:#8B929C">(예정 ' + won(bs.scheduled) + ' 포함)</span>' : '') + '</div>' +
       (bs.excluded ? '<div class="hint" style="margin-top:3px">' + excludeNote(bs, '예산 사용액') + '</div>' : '') +
       '<div class="grid2">' +
       '<div class="kbox"><div class="k">통장 지출 (계좌·체크)</div><div class="v ex" style="font-size:13px">' + won(bs.spentCash) + '</div></div>' +
@@ -3819,8 +3914,10 @@ var App = (function () {
       '<div class="bar"><i class="' + barCls + '" style="width:' + pct + '%"></i></div>' +
       '<div style="display:flex;justify-content:space-between;font-size:11px;color:#8B929C;font-weight:700">' +
       '<span>' + pct + '% 사용</span><span>' + (bs.phase === 'ended' ? '기간이 끝났어요' : '남은 ' + bs.daysLeft + '일') + '</span></div>' +
-      '<div class="daily"><span class="k">남은 기간 하루 권장 지출</span><b>' + won(bs.daily) + '</b></div>' +
       '</div>';
+
+    /* 구독·할부 제외 토글 */
+    h += budgetExcludeToggleHtml();
 
     /* 기간 전환 */
     h += '<div class="chips">';
@@ -3830,19 +3927,22 @@ var App = (function () {
     });
     h += '</div>';
 
-    /* 예산 내 지출 요약 */
-    var byCat = {};
-    bs.entries.forEach(function (e) { byCat[e.catId] = (byCat[e.catId] || 0) + e.amount; });
-    var catRows = Object.keys(byCat).map(function (k) { return { id: k, v: byCat[k] }; })
-      .sort(function (a, b) { return b.v - a.v; }).slice(0, 5);
-    if (catRows.length) {
-      h += '<div class="sect-h"><b>이 기간 지출 Top</b><span class="l">' + basisName + ' · ' + won(bs.spent) + '</span></div><div class="card">';
-      catRows.forEach(function (r) {
+    /* 예산 내 지출 요약 — 카테고리 상위 5개 + 나머지는 '그 외 N개' 줄 (합계 = 예산 사용액) */
+    var cr = budgetCatRows(bs);
+    if (cr.top.length) {
+      h += '<div class="sect-h"><b>이 기간 지출</b><span class="l">' + bs.entries.length + '건 · ' + won(bs.spent) + '</span></div><div class="card">';
+      cr.top.forEach(function (r) {
         var p = bs.spent ? Math.round((r.v / bs.spent) * 100) : 0;
         h += '<div style="margin-bottom:9px">' +
           '<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + catEmoji('expense', r.id) + ' ' + esc(catName('expense', r.id)) + '</span><span style="flex:0 0 auto">' + won(r.v) + ' <span class="muted">' + p + '%</span></span></div>' +
           '<div class="bar" style="height:5px;margin:5px 0 0"><i style="width:' + p + '%"></i></div></div>';
       });
+      if (cr.restV > 0) {
+        var rp = bs.spent ? Math.round((cr.restV / bs.spent) * 100) : 0;
+        h += '<div class="budget-restrow" style="margin-bottom:9px">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">• 그 외 ' + cr.restN + '개</span><span style="flex:0 0 auto">' + won(cr.restV) + ' <span class="muted">' + rp + '%</span></span></div>' +
+          '<div class="bar" style="height:5px;margin:5px 0 0"><i style="width:' + rp + '%;background:#c9c9cc"></i></div></div>';
+      }
       h += '</div>';
     }
 
@@ -4069,8 +4169,6 @@ var App = (function () {
       '<button class="ghost" onclick="App.openBudgetForm(\'' + cur.id + '\')">수정</button></div>' +
       '<div class="per">' + cur.start + ' ~ ' + cur.end + ' · ' + bs.totalDays + '일 · ' + phaseTxt + '</div>' +
       '<div class="rem' + (bs.remaining < 0 ? ' ex' : '') + '">' + fmt(bs.remaining) + '<small>원 남음</small></div>' +
-      '<div class="sub2">총 예산 ' + won(bs.amount) + ' · 순수 소비 기준 지출 ' + won(bs.spent) +
-      (bs.scheduled ? ' <span style="color:#a6a6a6">(예정 ' + won(bs.scheduled) + ' 포함)</span>' : '') + '</div>' +
       (bs.excluded ? '<div class="hint" style="margin-top:4px">' + excludeNote(bs, '예산 사용액') + '</div>' : '') +
       '<div class="bar"><i class="' + barCls + '" style="width:' + pct + '%"></i></div>' +
       '<div class="barfoot"><span>' + pct + '% 사용</span><span>' + (bs.phase === 'ended' ? '기간이 끝났어요' : '남은 ' + bs.daysLeft + '일') + '</span></div>' +
@@ -4078,8 +4176,10 @@ var App = (function () {
       '<div class="kbox"><div class="k">통장 지출 (계좌·체크)</div><div class="v ex">' + won(bs.spentCash) + '</div></div>' +
       '<div class="kbox"><div class="k">신용카드 사용액 (다음 달 대금)</div><div class="v vio">' + won(bs.spentCard) + '</div></div>' +
       '</div>' +
-      '<div class="daily"><span class="k">남은 기간 하루 권장 지출</span><b>' + won(bs.daily) + '</b></div>' +
       '</div>';
+
+    /* 구독·할부 제외 토글 */
+    h += budgetExcludeToggleHtml();
 
     /* 기간 전환 칩 */
     h += '<div class="chips">';
@@ -4089,29 +4189,30 @@ var App = (function () {
     });
     h += '</div>';
 
-    /* 이 기간 지출 — 분할 스택 바 + 파스텔 이모지 타일 미니 바 그룹 */
-    var byCat = {};
-    bs.entries.forEach(function (e) { byCat[e.catId] = (byCat[e.catId] || 0) + e.amount; });
-    var allRows = Object.keys(byCat).map(function (k) { return { id: k, v: byCat[k] }; })
-      .sort(function (a, b) { return b.v - a.v; });
-    var catRows = allRows.slice(0, 5);
-    if (catRows.length) {
-      var restV = 0;
-      allRows.slice(5).forEach(function (r) { restV += r.v; });
-      h += '<div class="sect-h"><b>이 기간 지출</b><span class="l">순수 소비 기준 · ' + won(bs.spent) + '</span></div>';
+    /* 이 기간 지출 — 분할 스택 바 + 파스텔 이모지 타일 미니 바 그룹.
+       상위 5개 + 나머지는 '그 외 N개' 줄이라 화면에 뜨는 금액 합계 = 예산 사용액 */
+    var cr = budgetCatRows(bs);
+    if (cr.top.length) {
+      h += '<div class="sect-h"><b>이 기간 지출</b><span class="l">' + bs.entries.length + '건 · ' + won(bs.spent) + '</span></div>';
       h += '<div class="dm-group dm-top"><div class="stack">';
-      catRows.forEach(function (r) { h += '<i style="flex:' + r.v + ';background:' + catColor('expense', r.id) + '"></i>'; });
-      if (restV > 0) h += '<i style="flex:' + restV + ';background:#c9c9cc"></i>';
+      cr.top.forEach(function (r) { h += '<i style="flex:' + r.v + ';background:' + catColor('expense', r.id) + '"></i>'; });
+      if (cr.restV > 0) h += '<i style="flex:' + cr.restV + ';background:#c9c9cc"></i>';
       h += '</div>';
-      catRows.forEach(function (r) {
+      cr.top.forEach(function (r) {
         var share = bs.spent ? (r.v / bs.spent * 100) : 0;
         var sp = Math.round(share);
-        var over = false;
         h += '<div class="dm-catrow"><span class="ic" style="background:' + dimeTileBg('expense', r.id) + '">' + catEmoji('expense', r.id) + '</span>' +
           '<div class="dm-cmain"><div class="dm-c1"><span class="nm">' + esc(catName('expense', r.id)) + '</span>' +
           '<span class="amt"><b>' + fmt(r.v) + '</b>원</span></div>' +
           '<div class="dm-c2"><div class="sbar"><i style="width:' + Math.max(2, sp) + '%;background:' + catColor('expense', r.id) + '"></i></div><span class="pc">' + sp + '%</span></div></div></div>';
       });
+      if (cr.restV > 0) {
+        var rp = bs.spent ? Math.round((cr.restV / bs.spent) * 100) : 0;
+        h += '<div class="dm-catrow dm-catrow-rest budget-restrow"><span class="ic" style="background:#f1f1f3">⋯</span>' +
+          '<div class="dm-cmain"><div class="dm-c1"><span class="nm">그 외 ' + cr.restN + '개</span>' +
+          '<span class="amt"><b>' + fmt(cr.restV) + '</b>원</span></div>' +
+          '<div class="dm-c2"><div class="sbar"><i style="width:' + Math.max(2, rp) + '%;background:#c9c9cc"></i></div><span class="pc">' + rp + '%</span></div></div></div>';
+      }
       h += '</div>';
     }
 
@@ -5165,6 +5266,15 @@ var App = (function () {
         : '할부는 그 달 회차 금액으로 계산할게요');
     },
     pickBudget: function (id) { st.budgetId = id; render(); },
+    /* 예산 구독·할부 제외 토글 — settings.budgetExcludeFixed(미설정 = 켜짐) */
+    toggleBudgetExcludeFixed: function () {
+      db.settings = db.settings || {};
+      var next = !CORE.budgetExcludeFixedOn(db);
+      db.settings.budgetExcludeFixed = next;
+      st._scroll = document.getElementById('scr').scrollTop;
+      save(); render();
+      toast(next ? '구독·할부를 빼고 실제 쓸 돈만 예산에 담을게요' : '구독·할부 월납까지 포함해서 볼게요');
+    },
 
     /* 입력 */
     openInput: openInput,
