@@ -2083,7 +2083,8 @@ var CORE = (function () {
   /* ---- 예산 '구독·할부 제외' 토글 (settings.budgetExcludeFixed) ----
      undefined·미설정도 켜짐(true)으로 본다 — 기존 사용자도 새로고침하면 바로 적용된다.
      켜면 예산 기간 시작일(budget.start) 전부터 이미 있던 정기 지출(구독·고정비, 통장·카드 모두)과
-     기존 할부 월납(중도완납 포함)만 예산에서 뺀다. 기간 중 새로 시작한 구독·할부는 포함.
+     기존 할부 월납(중도완납 포함)만 예산에서 뺀다. 기간 중 새로 등록한 구독(createdAt >= budget.start)·
+     새로 시작한 할부(tx.date >= budget.start)는 포함.
      끄면 기존처럼 카드대금·저축만 빼고 구독·할부 월납을 모두 포함한다. */
   function budgetExcludeFixedOn(db) {
     var st = (db && db.settings) || {};
@@ -2097,16 +2098,21 @@ var CORE = (function () {
   function isInstallmentEntry(e) {
     return !!e && e.type === 'expense' && e.kind === 'installment';
   }
-  /* 토글 ON일 때 예산에서 뺄 '기존' 구독인지 — 구독 시작일이 예산 기간 시작일(budgetStart)보다 앞서야 기존
-     (시작 정보가 없거나 구독 원본을 못 찾으면 기존 확정비로 안전하게 본다) */
+  /* 토글 ON일 때 예산에서 뺄 '기존' 구독인지 — 구독을 새로 등록한 날(sub.createdAt)이 예산 기간 시작일
+     (budgetStart)보다 앞서야 기존. 등록일이 없거나(옛 데이터·기존 확정 구독) 구독 원본을 못 찾으면
+     기존 확정비로 안전하게 본다. 등록일이 budgetStart 이상이면 기간 중 새로 등록한 구독 → 포함.
+     첫 결제일(subStartDate: startMonth·day)은 쓰지 않는다 — 예: 12월 31일 결제 구독은 12월에
+     등록해 두어도 1월 예산(12/24~)에서는 기존 구독이다. */
   function isExistingFixedEntry(db, e, budgetStart) {
     if (!isFixedEntry(e)) return false;
-    var sd = e.startDate || null;
-    if (!sd && e.subId) {
+    var sub = null;
+    if (e.subId) {
       var subs = (db && db.subscriptions) || [];
-      for (var i = 0; i < subs.length; i++) if (subs[i] && subs[i].id === e.subId) { sd = subStartDate(subs[i]); break; }
+      for (var i = 0; i < subs.length; i++) if (subs[i] && subs[i].id === e.subId) { sub = subs[i]; break; }
     }
-    return !sd || sd < budgetStart;
+    var ca = sub ? sub.createdAt : null;
+    if (typeof ca !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ca)) return true;
+    return ca < budgetStart;
   }
   /* 토글 ON일 때 예산에서 뺄 '기존' 할부인지 — 할부 원거래(1회차) 날짜가 예산 기간 시작일보다 앞서야 기존
      기간 중(>= budgetStart)에 새로 시작한 할부는 포함한다 */
@@ -2673,6 +2679,14 @@ var App = (function () {
     d.transactions = d.transactions || [];
     d.subscriptions = d.subscriptions || [];
     d.budgets = d.budgets || [];
+    /* 정기 구독 등록일(createdAt) — YYYY-MM-DD 문자열만 보존하고, 없는 옛 구독은 그대로 둔다
+       (없는 것 = 예산 기간 시작 전부터 있던 기존 구독으로 취급). 오늘 날짜를 채우지 않는다. */
+    d.subscriptions.forEach(function (s) {
+      if (!s || typeof s !== 'object') return;
+      var ca = s.createdAt;
+      if (typeof ca === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ca)) s.createdAt = ca;
+      else delete s.createdAt;
+    });
     return d;
   }
   function save() {
@@ -5824,6 +5838,9 @@ var App = (function () {
       if (day !== 'end' && (day < 1 || day > 31)) { toast('날짜는 1~31일 사이로'); return; }
       if (method === 'credit' && !cardId) { toast('카드를 선택해 주세요'); return; }
       var prev = id ? (db.subscriptions.filter(function (x) { return x.id === id; })[0] || {}) : {};
+      /* 등록일: 새 구독은 오늘(today, 로컬 YYYY-MM-DD), 수정은 기존 createdAt 유지(없으면 없는 채로) */
+      var createdAt = id ? prev.createdAt : today();
+      if (typeof createdAt !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(createdAt)) createdAt = null;
       var s = {
         id: id || nid('s'), name: name, amount: amount,
         type: document.getElementById('sub-type').value,
@@ -5834,6 +5851,7 @@ var App = (function () {
         memo: prev.memo || '',
         active: prev.active !== false
       };
+      if (createdAt) s.createdAt = createdAt;
       if (!s.catId) {
         var list = db.categories[s.type === 'income' ? 'income' : 'expense'];
         s.catId = (list[0] || {}).id || null;
